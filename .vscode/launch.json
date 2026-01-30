@@ -7,7 +7,7 @@
       "request": "launch",
       "module": "fastapi",
       "args": ["dev"],
-      "cwd": "${workspaceFolder}/backend",
+      "cwd": "${workspaceFolder}/src/backend",
       "console": "integratedTerminal",
       "python": "${workspaceFolder}/src/backend/.venv/bin/python",
     },
