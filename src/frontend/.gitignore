@@ -1,5 +1,30 @@
-# Created by https://www.toptal.com/developers/gitignore/api/node,vue
-# Edit at https://www.toptal.com/developers/gitignore?templates=node,vue
+# Nuxt dev/build outputs
+.output
+.data
+.nuxt
+.nitro
+.cache
+dist
+
+# Node dependencies
+node_modules
+
+# Logs
+logs
+*.log
+
+# Misc
+.DS_Store
+.fleet
+.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# Created by https://www.toptal.com/developers/gitignore/api/nuxtjs,node
+# Edit at https://www.toptal.com/developers/gitignore?templates=nuxtjs,node
 
 ### Node ###
 # Logs
@@ -141,25 +166,15 @@ dist
 # SvelteKit build / generate output
 .svelte-kit
 
-### Vue ###
-# gitignore template for Vue.js projects
-#
-# Recommended template: Node.gitignore
+### NuxtJS ###
+# Generated dirs
+.nuxt-*
+.output
+.gen
 
-# TODO: where does this rule come from?
-docs/_book
+# Node dependencies
+node_modules
 
-# TODO: where does this rule come from?
-test/
+# System files
 
-# End of https://www.toptal.com/developers/gitignore/api/node,vue
-
-
-*.local
-
-# Cypress
-/cypress/videos/
-/cypress/screenshots/
-
-# Vitest
-__screenshots__/
+# End of https://www.toptal.com/developers/gitignore/api/nuxtjs,node

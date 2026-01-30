@@ -17,7 +17,7 @@
       "request": "launch",
       "cwd": "${workspaceFolder}/src/frontend",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev", "--", "--host", "127.0.0.1"],
+      "runtimeArgs": ["run", "dev", "--", "-o"],
       "console": "integratedTerminal"
     }
   ],
