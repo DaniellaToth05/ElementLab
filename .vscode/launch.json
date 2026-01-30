@@ -9,13 +9,13 @@
       "args": ["dev"],
       "cwd": "${workspaceFolder}/backend",
       "console": "integratedTerminal",
-      "python": "${workspaceFolder}/backend/.venv/bin/python",
+      "python": "${workspaceFolder}/src/backend/.venv/bin/python",
     },
     {
       "name": "Frontend: Vite JS (dev)",
       "type": "node",
       "request": "launch",
-      "cwd": "${workspaceFolder}/frontend",
+      "cwd": "${workspaceFolder}/src/frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--host", "127.0.0.1"],
       "console": "integratedTerminal"
