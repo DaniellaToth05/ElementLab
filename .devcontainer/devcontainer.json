@@ -1,0 +1,18 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/debian
+{
+  "name": "CIS3750 Dev Container",
+  // Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "devcontainer",
+  "workspaceFolder": "/workspace/",
+
+  // Configure tool-specific properties.
+  "customizations": {
+    "vscode": {
+      "extensions": ["charliermarsh.ruff", "Vue.volar", "streetsidesoftware.code-spell-checker", "gruntfuggly.todo-tree", "mtxr.sqltools", "donjayamanne.githistory", "mtxr.sqltools-driver-pg"]
+    }
+  },
+
+  "postCreateCommand": "bash setup.sh"
+}

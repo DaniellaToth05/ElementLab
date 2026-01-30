@@ -1,0 +1,31 @@
+services:
+  devcontainer:
+    build: .
+    image: cis3750_app:v1
+    volumes:
+      - ../:/workspace:cached
+      - python_venv:/workspace/src/backend/.venv
+      - python_cache:/workspace/src/backend/__pycache__
+      - node_modules:/workspace/src/frontend/node_modules
+    environment:
+      UV_LINK_MODE: copy
+    command: sleep infinity
+    network_mode: service:database
+
+  database:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    volumes:
+      - db_data:/var/lib/postgresql
+    # Expose the default Postgres port for external connections
+    ports:
+      - "5432:5432"
+
+volumes:
+  python_venv:
+  python_cache:
+  node_modules:
+  db_data:
