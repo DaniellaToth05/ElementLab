@@ -40,6 +40,7 @@ if [ "$TABLE_EXISTS" = "f" ]; then
     xz -d -c $DUMP_FILE > PostgresDump.sql
     echo -e "${F_DIM}Importing PostgresDump.sql into database...${NO_FORMAT}"
     psql -h $HOST -U $USERNAME -d $DBNAME < PostgresDump.sql
+    rm PostgresDump.sql # Clean up the extracted SQL file
 else
     echo -e "${F_DIM}Table weather_data already exists, Skipping.${NO_FORMAT}"
 fi
