@@ -34,5 +34,5 @@
         }
     ],
     "python.analysis.typeCheckingMode": "standard",
-    "python.defaultInterpreterPath": "${workspaceFolder}/backend/.venv/bin/python"
+    "python.defaultInterpreterPath": "/workspace/backend/.venv/bin/python"
 }

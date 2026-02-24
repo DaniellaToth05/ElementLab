@@ -1,5 +1,5 @@
 [project]
-name = "cis3750"
+name = "elementlab-backend"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
