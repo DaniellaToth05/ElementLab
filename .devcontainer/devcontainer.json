@@ -14,5 +14,6 @@
     }
   },
 
+  "containerEnv": { "TZ": "America/Toronto" },
   "postCreateCommand": "bash setup.sh"
 }
