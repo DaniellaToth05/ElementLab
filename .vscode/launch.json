@@ -7,15 +7,15 @@
       "request": "launch",
       "module": "fastapi",
       "args": ["dev"],
-      "cwd": "${workspaceFolder}/src/backend",
+      "cwd": "${workspaceFolder}/backend",
       "console": "integratedTerminal",
-      "python": "${workspaceFolder}/src/backend/.venv/bin/python",
+      "python": "${workspaceFolder}/backend/.venv/bin/python",
     },
     {
       "name": "Frontend: Vite JS (dev)",
       "type": "node",
       "request": "launch",
-      "cwd": "${workspaceFolder}/src/frontend",
+      "cwd": "${workspaceFolder}/frontend",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "-o"],
       "console": "integratedTerminal"

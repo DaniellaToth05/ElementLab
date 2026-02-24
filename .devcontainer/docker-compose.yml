@@ -3,9 +3,9 @@ services:
     image: ghcr.io/zvandermeer/elementlab_devimage:v1.0.0
     volumes:
       - ../:/workspace:cached
-      - python_venv:/workspace/src/backend/.venv
-      - python_cache:/workspace/src/backend/__pycache__
-      - node_modules:/workspace/src/frontend/node_modules
+      - python_venv:/workspace/backend/.venv
+      - python_cache:/workspace/backend/__pycache__
+      - node_modules:/workspace/frontend/node_modules
     environment:
       UV_LINK_MODE: copy
     command: sleep infinity

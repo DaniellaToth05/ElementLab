@@ -14,19 +14,19 @@ HOST='database'
 DUMP_FILE="PostgresDatasetV1.sql.xz"
 FILE_ID="10zxsb0X2JABAyLS1CNoi7oVhGbcmAat5"
 
-sudo chown -R 1000:1000 /workspace/src/backend/.venv
-sudo chown -R 1000:1000 /workspace/src/frontend/node_modules
+sudo chown -R 1000:1000 /workspace/backend/.venv
+sudo chown -R 1000:1000 /workspace/frontend/node_modules
 
 echo -e "\n${F_BOLD}Installing JavaScript dependencies using NPM${NO_FORMAT}"
-cd /workspace/src/frontend
+cd /workspace/frontend
 npm install
 
 echo -e "${F_BOLD}Installing Python dependencies using UV${NO_FORMAT}"
-cd /workspace/src/backend
+cd /workspace/backend
 uv sync
 
 echo -e "${F_BOLD}Setting up Postgres Database${NO_FORMAT}"
-mkdir -p /workspace/src/backend/data && cd /workspace/src/backend/data
+mkdir -p /workspace/backend/data && cd /workspace/backend/data
 
 TABLE_EXISTS=$(psql -h $HOST -U $USERNAME -d $DBNAME -tAc "SELECT EXISTS (SELECT FROM information_schema.tables WHERE table_name = 'weather_data');")
 
