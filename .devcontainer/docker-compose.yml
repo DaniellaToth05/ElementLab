@@ -1,7 +1,6 @@
 services:
   devcontainer:
-    build: .
-    image: cis3750_app:v1
+    image: ghcr.io/zvandermeer/elementlab_devimage:v1.0.0
     volumes:
       - ../:/workspace:cached
       - python_venv:/workspace/src/backend/.venv
