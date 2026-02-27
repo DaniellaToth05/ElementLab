@@ -26,11 +26,11 @@ cd /workspace/backend
 uv sync
 
 echo -e "${F_BOLD}Setting up Postgres Database${NO_FORMAT}"
-mkdir -p /workspace/backend/data && cd /workspace/backend/data
 
 TABLE_EXISTS=$(psql -h $HOST -U $USERNAME -d $DBNAME -tAc "SELECT EXISTS (SELECT FROM information_schema.tables WHERE table_name = 'weather_data');")
 
 if [ "$TABLE_EXISTS" = "f" ]; then
+    mkdir -p /workspace/backend/data && cd /workspace/backend/data
     echo -e "Table weather_data does not exist. Checking for dump file...${NO_FORMAT}"
     if [ ! -f $DUMP_FILE ]; then
         echo -e "${F_DIM}Downloading $DUMP_FILE...${NO_FORMAT}"
