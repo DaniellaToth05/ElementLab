@@ -4,7 +4,6 @@ services:
     volumes:
       - ../:/workspace:cached
       - python_venv:/workspace/backend/.venv
-      - python_cache:/workspace/backend/__pycache__
       - node_modules:/workspace/frontend/node_modules
     environment:
       UV_LINK_MODE: copy
