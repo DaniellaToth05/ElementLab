@@ -15,5 +15,5 @@
   },
 
   "containerEnv": { "TZ": "America/Toronto" },
-  "postCreateCommand": "bash setup.sh"
+  "postCreateCommand": "find -type f -not -path \"./frontend/node_modules/*\" -not -path \"./backend/__pycache__/*\" -not -path \"./backend/.venv/*\" -not -path \"./.git/*\" -print0 | xargs -0 dos2unix && bash setup.sh"
 }

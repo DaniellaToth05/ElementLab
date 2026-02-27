@@ -1,6 +1,6 @@
 services:
   devcontainer:
-    image: ghcr.io/zvandermeer/elementlab_devimage:v1.0.0
+    image: ghcr.io/zvandermeer/elementlab_devimage:v1.1.0
     volumes:
       - ../:/workspace:cached
       - python_venv:/workspace/backend/.venv
