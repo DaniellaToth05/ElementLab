@@ -14,9 +14,6 @@ HOST='database'
 DUMP_FILE="PostgresDatasetV1.sql.xz"
 FILE_ID="10zxsb0X2JABAyLS1CNoi7oVhGbcmAat5"
 
-sudo chown -R 1000:1000 /workspace/backend/.venv
-sudo chown -R 1000:1000 /workspace/frontend/node_modules
-
 echo -e "\n${F_BOLD}Installing JavaScript dependencies using NPM${NO_FORMAT}"
 cd /workspace/frontend
 npm install
@@ -44,5 +41,3 @@ if [ "$TABLE_EXISTS" = "f" ]; then
 else
     echo -e "${F_DIM}Table weather_data already exists, Skipping.${NO_FORMAT}"
 fi
-
-
