@@ -4,6 +4,9 @@
       <slot name="icon"></slot>
     </i>
     <div class="details">
+      <date-select>
+
+      </date-select>
       <h3>
         <slot name="heading"></slot>
       </h3>
@@ -11,6 +14,11 @@
     </div>
   </div>
 </template>
+
+<script setup>  
+import DateSelect from './DateSelect.vue';
+
+</script>
 
 <style scoped>
 .item {
