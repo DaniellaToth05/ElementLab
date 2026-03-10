@@ -1,8 +1,97 @@
-<template>
-</template>
+<script setup lang="ts">
 
-<script>
 </script>
 
+<template>
+
+<div class="border">
+    <div class="hrow">
+    <div class="tableHeader"><h1>Date</h1></div>
+    <div class="tableHeader"><h1>Precipitation</h1></div>
+    <div class="tableHeader"><h1>High</h1></div>
+    <div class="tableHeader"><h1>Low</h1></div>
+    </div>
+
+    <div class="row">
+    <div class="tableBody"><h2>April 21, 2012</h2></div>
+    <div class="tableBody"><h2>1.2mm</h2></div>
+    <div class="tableBody"><h2>14ºC</h2></div>
+    <div class="tableBody"><h2>7ºC</h2></div>
+    </div>
+    <div class="row">
+    <div class="tableBody"><h2>April 22, 2012</h2></div>
+    <div class="tableBody"><h2>0mm</h2></div>
+    <div class="tableBody"><h2>12ºC</h2></div>
+    <div class="tableBody"><h2>4ºC</h2></div>
+    </div>
+    <div class="row">
+    <div class="tableBody"><h2>April 23, 2012</h2></div>
+    <div class="tableBody"><h2>0.6mm</h2></div>
+    <div class="tableBody"><h2>18ºC</h2></div>
+    <div class="tableBody"><h2>10ºC</h2></div>
+    </div>
+</div>
+
+
+</template>
+
+
 <style scoped>
+
+h1 {
+    color: #262626;
+    text-align: center;
+    font-weight: bold;
+}
+h2 {
+    color: #262626;
+    text-align: center;
+    font-weight: normal;
+
+}
+
+.hrow {
+    width:90%;
+    display:flex;
+    margin-top:20px;
+    flex-direction:row;
+    margin-left: auto;
+    margin-right: auto;
+}
+.row {
+    width:90%;
+    display:flex;
+    margin-top:10px;
+    flex-direction:row;
+    border-style: solid;
+    border-color: #EBEBEB;
+    border-width: 1px;
+    border-radius:5px;
+    background: #EBEBEB;
+    margin-left: auto;
+    margin-right: auto;
+}
+.border {
+    border-style: solid;
+    border-color: #E5E9EC;
+    border-width: 1px;
+    border-radius: 5px;
+    background: rgb(255, 255, 255);
+    width:80%;
+    padding-bottom: 20px;
+}
+
+.tableHeader {
+
+    width:25%;
+}
+
+.tableBody{
+    width:25%;
+
+
+
+}
+
+
 </style>
