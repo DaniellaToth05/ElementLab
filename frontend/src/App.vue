@@ -2,7 +2,7 @@
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
 import DataTable from './components/DataTable.vue'
-import Navbar from './components/Navbar.vue';
+import Navbar from './components/Navbar.vue'
 
 </script>
 

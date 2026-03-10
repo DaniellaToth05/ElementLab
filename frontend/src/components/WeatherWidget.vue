@@ -34,7 +34,7 @@
 </template>
 
 <script setup>
-import IconWeatherLightRain from './icons/IconWeatherLightRain.vue'
+import IconLightRain from './icons/IconLightRain.vue'
 
 defineProps({
   temp: { type: Number, default: 7 },
