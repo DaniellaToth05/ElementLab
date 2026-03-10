@@ -1,33 +1,68 @@
-<template>
-</template>
-
-<script>
+<script setup lang="ts">
+import Navbar from '../components/Navbar.vue'
+import Button from '../components/Button.vue'
+import MapSelect from '../components/MapSelect.vue'
+import DateSelect from '../components/DateSelect.vue'
+import WeatherWidget from '../components/WeatherWidget.vue'
 </script>
+
+<template>
+  <main class="page">
+
+    <Navbar />
+    
+    <section class="controls">
+      <MapSelect />
+      <DateSelect />
+
+      <div class="buttons">
+        <Button>Predict</Button>
+        <Button>Reset</Button>
+      </div>
+    </section>
+
+    <!-- Weather Widget -->
+    <section class="content">
+      <WeatherWidget />
+    </section>
+
+  </main>
+</template>
 
 <style scoped>
 
-.homepage{
-  width: 100%;
-  height: 100%;
-  background: #F5F5F5;
+.page{
+  min-height:100vh;
+  background:#F5F5F5;
   display:flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction:column;
 }
 
-.text{
-  color: #262626;
-  font-size: 1rem;
-  font-weight: 500;
-  overflow: wrap;
+.controls{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:24px 40px;
+  flex-wrap:wrap;
 }
 
-.right_col{
-  width: 50%;
+.buttons{
+  margin-left:auto;
+  display:flex;
+  gap:12px;
 }
 
-.logo{
-  width: 100%;
+.content{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding:40px;
+}
+
+.content :deep(*) {
+  max-width:420px;
+  width:100%;
 }
 
 </style>

@@ -1,7 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 // import WeatherVisualizationView from '../views/WeatherVisualizationView.vue'
-// import WeatherPredictionsView from '../views/WeatherPredictionsView.vue'
+import WeatherPredictionsView from '../views/WeatherPredictionsView.vue'
 // import DataTableView from '../views/DataTableView.vue'
 
 const router = createRouter({
@@ -17,11 +17,11 @@ const router = createRouter({
     //   name: 'Visualization',
     //   component: WeatherVisualizationView,
     // },
-    // {
-    //   path:'/ml',
-    //   name: 'ML',
-    //   component: WeatherPredictionsView,
-    // },
+    {
+      path:'/ml',
+      name: 'ML',
+      component: WeatherPredictionsView,
+    },
     // {
     //   path:'/historical',
     //   name: 'Historical',
