@@ -6,7 +6,7 @@
       </div>
 
       <div class="main">
-        <h3 class="temp">{{ temp }}°</h3>
+        <h3 class="temp">{{ temp_low }}° - {{ temp_high}}°</h3>
         <div class="overview">{{ overview }}</div>
       </div>
     </div>
@@ -32,10 +32,11 @@
 import IconLightRain from './icons/IconLightRain.vue'
 
 defineProps({
-  temp: { type: Number, default: 7 },
+  temp_low: { type: Number, default: 7 },
+  temp_high: { type: Number, default: 14 },
   overview: { type: String, default: 'Light Rain' },
-  precipitation: { type: String, default: '5mm' },
-  high: { type: Number, default: 9 },
+  precipitation: { type: String, default: '5mm - 12mm' },
+  high: { type: Number, default: 17 },
   low: { type: Number, default: 3 },
 })
 </script>
@@ -46,7 +47,7 @@ defineProps({
   --widget-text: #1f1f1f;
 
   width: 100%;
-  min-height: 360px;
+  min-height: 580px;
   box-sizing: border-box;
 
   display: flex;
@@ -89,7 +90,7 @@ defineProps({
 
 .temp {
   margin: 0;
-  font-size: 132px;
+  font-size: 100px;
   line-height: 0.92;
   font-weight: 800;
   letter-spacing: -2px;
