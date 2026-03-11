@@ -1,33 +1,28 @@
-<!-- Weather Widget for weather predictions -->
 <template>
   <div class="widget">
-    <!-- icon -->
-    <i class="iconWrap" aria-hidden="true">
-        <IconWeatherLightRain />
-    </i>
+    <div class="summary">
+      <div class="iconWrap" aria-hidden="true">
+        <IconLightRain />
+      </div>
 
-    <!-- details -->
-    <div class="details">
-      <!-- temp + overview (center column) -->
       <div class="main">
         <h3 class="temp">{{ temp }}°</h3>
         <div class="overview">{{ overview }}</div>
       </div>
+    </div>
 
-      <!-- right column -->
-      <div class="stats">
-        <div class="line">
-          <span class="k">Precipitation:</span>
-          <span class="v">{{ precipitation }}</span>
-        </div>
-        <div class="line">
-          <span class="k">High:</span>
-          <span class="v">{{ high }}°</span>
-        </div>
-        <div class="line">
-          <span class="k">Low:</span>
-          <span class="v">{{ low }}°</span>
-        </div>
+    <div class="stats">
+      <div class="line">
+        <span class="k">Precipitation:</span>
+        <span class="v">{{ precipitation }}</span>
+      </div>
+      <div class="line">
+        <span class="k">High:</span>
+        <span class="v">{{ high }}°</span>
+      </div>
+      <div class="line">
+        <span class="k">Low:</span>
+        <span class="v">{{ low }}°</span>
       </div>
     </div>
   </div>
@@ -38,99 +33,92 @@ import IconLightRain from './icons/IconLightRain.vue'
 
 defineProps({
   temp: { type: Number, default: 7 },
-  overview: { type: String, default: "Light Rain" },
-  precipitation: { type: String, default: "5mm" },
+  overview: { type: String, default: 'Light Rain' },
+  precipitation: { type: String, default: '5mm' },
   high: { type: Number, default: 9 },
   low: { type: Number, default: 3 },
-});
+})
 </script>
 
 <style scoped>
-:root {
-  --widget-border: #e5e9ec;
-  --widget-text: #262626;
-}
-
 .widget {
-  display: flex;
-  position: relative;
-
-  background: #ffffff;
-  border: 1px solid var(--widget-border);
-  border-radius: 22px;
-
-  padding: 22px 26px;
-  color: var(--widget-text);
+  --widget-border: #e3e7eb;
+  --widget-text: #1f1f1f;
 
   width: 100%;
-  max-width: 980px;
+  min-height: 360px;
   box-sizing: border-box;
-}
 
-.details {
-  flex: 1;
-  margin-left: 1rem;
   display: flex;
   align-items: center;
-  gap: 34px;
+  justify-content: space-between;
+
+  padding: 48px 56px;
+  background: #fff;
+  border: 1px solid var(--widget-border);
+  border-radius: 30px;
+  color: var(--widget-text);
 }
 
-i.iconWrap {
+.summary {
   display: flex;
-  place-items: center;
-  place-content: center;
-
-  width: 200px;
-  height: 140px;
-
+  align-items: center;
+  gap: 48px;
   flex: 0 0 auto;
 }
 
-.iconWrap svg {
-  width: 170px;
+.iconWrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconWrap :deep(svg) {
+  width: 230px;
   height: auto;
   display: block;
 }
 
-/* middle */
 .main {
-  flex: 0 0 auto;
-  min-width: 170px;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
 }
 
-/* “heading” equivalent */
-h3.temp {
-  font-size: 92px;
-  font-weight: 800;
+.temp {
   margin: 0;
-  line-height: 0.95;
-  letter-spacing: -1px;
-  color: var(--widget-text);
+  font-size: 132px;
+  line-height: 0.92;
+  font-weight: 800;
+  letter-spacing: -2px;
+  white-space: nowrap;
 }
 
 .overview {
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--widget-text);
+  margin-top: 16px;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
 }
 
-/* right */
 .stats {
-  margin-left: auto;
-  display: grid;
-  gap: 12px;
-  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 320px;
+  margin-left: 48px;
 }
 
 .line {
   display: flex;
   align-items: baseline;
-  gap: 10px;
-  font-size: 22px;
-  color: var(--widget-text);
+  gap: 14px;
+  font-size: 24px;
+  line-height: 1.35;
+  white-space: nowrap;
 }
 
 .k {
@@ -141,41 +129,64 @@ h3.temp {
   font-weight: 600;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 1100px) {
   .widget {
-    padding: 18px 18px;
+    padding: 36px;
   }
 
-  i.iconWrap {
-    width: 150px;
-    height: 120px;
+  .summary {
+    gap: 32px;
   }
 
-  .iconWrap svg {
-    width: 140px;
+  .iconWrap :deep(svg) {
+    width: 180px;
   }
 
-  .details {
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  h3.temp {
-    font-size: 72px;
+  .temp {
+    font-size: 100px;
   }
 
   .overview {
-    font-size: 18px;
+    font-size: 24px;
   }
 
   .stats {
-    min-width: unset;
-    width: 100%;
-    margin-left: 0;
+    min-width: 260px;
+    gap: 18px;
   }
 
   .line {
-    font-size: 18px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 850px) {
+  .widget {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    min-height: auto;
+    padding: 28px;
+  }
+
+  .summary {
+    width: 100%;
+  }
+
+  .stats {
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .main {
+    align-items: flex-start;
+  }
+
+  .overview,
+  .temp,
+  .line {
+    white-space: normal;
+    text-align: left;
   }
 }
 </style>
