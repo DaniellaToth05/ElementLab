@@ -1,11 +1,8 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import HelloWorld from './components/HelloWorld.vue'
-<<<<<<< HEAD
-=======
 import DataTable from './components/DataTable.vue'
 import Navbar from './components/Navbar.vue';
->>>>>>> origin/main
 
 </script>
 
