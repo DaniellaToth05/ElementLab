@@ -39,7 +39,7 @@
                 text="ML Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
-                route='/' />
+                route='ml/' />
             <NavButton 
                 :icon_path = "HistoricalIcon"
                 text="Historical Data"

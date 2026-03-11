@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Navbar from '../components/Navbar.vue'
 import Button from '../components/Button.vue'
 import MapSelect from '../components/MapSelect.vue'
 import DateSelect from '../components/DateSelect.vue'
@@ -8,61 +7,69 @@ import WeatherWidget from '../components/WeatherWidget.vue'
 
 <template>
   <main class="page">
+    <h1 class="title">ML Predictions</h1>
 
-    <Navbar />
-    
     <section class="controls">
-      <MapSelect />
       <DateSelect />
+      <MapSelect />
 
       <div class="buttons">
-        <Button>Predict</Button>
-        <Button>Reset</Button>
+        <Button>Predict Weather</Button>
       </div>
     </section>
 
-    <!-- Weather Widget -->
     <section class="content">
-      <WeatherWidget />
+      <div class="widget-wrap">
+        <WeatherWidget />
+      </div>
     </section>
-
   </main>
 </template>
 
 <style scoped>
-
-.page{
-  min-height:100vh;
-  background:#F5F5F5;
-  display:flex;
-  flex-direction:column;
+.page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 34px;
+  box-sizing: border-box;
 }
 
-.controls{
-  display:flex;
-  align-items:center;
-  gap:16px;
-  padding:24px 40px;
-  flex-wrap:wrap;
+.title {
+  margin: 0 0 18px 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f1f1f;
 }
 
-.buttons{
-  margin-left:auto;
-  display:flex;
-  gap:12px;
+.controls {
+  display: grid;
+  grid-template-columns: 280px 320px 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
 }
 
-.content{
-  flex:1;
-  display:flex;
-  justify-content:center;
-  align-items:flex-start;
-  padding:40px;
+.buttons {
+  justify-self: end;
 }
 
-.content :deep(*) {
-  max-width:420px;
-  width:100%;
+.content {
+  width: 100%;
 }
 
+.widget-wrap {
+  width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .buttons {
+    justify-self: start;
+  }
+}
 </style>
