@@ -45,7 +45,7 @@
                 text="Historical Data"
                 :selected="selectedTab === 'Historical Data'"
                 @click="select('Historical Data')"
-                route='/' />
+                route='/historical' />
         </div>
 
     </div>
