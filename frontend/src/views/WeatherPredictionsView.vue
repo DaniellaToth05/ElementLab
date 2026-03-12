@@ -11,7 +11,7 @@ import WeatherWidget from '../components/WeatherWidget.vue'
 
     <section class="controls">
       <DateSelect />
-      <MapSelect />
+      <MapSelect input-mode />
 
       <div class="buttons">
         <Button>Predict Weather</Button>
