@@ -24,13 +24,13 @@
         <div class= "nav_btns">
             <NavButton 
                 :icon_path = "HomeIcon" 
-                text="Home"; 
+                text="Home"
                 :selected= "selectedTab === 'Home'"
                 @click="select('Home')"
                 route='/'/>
             <NavButton 
                 :icon_path = "VisualizationIcon"
-                text="Visualization Tool"; 
+                text="Visualization Tool"
                 :selected= "selectedTab === 'Visualization Tool'"
                 @click="select('Visualization Tool')"
                 route='/' />
@@ -39,10 +39,10 @@
                 text="ML Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
-                route='/' />
+                route='ml/' />
             <NavButton 
                 :icon_path = "HistoricalIcon"
-                text="Historical Data"; 
+                text="Historical Data"
                 :selected="selectedTab === 'Historical Data'"
                 @click="select('Historical Data')"
                 route='/' />
