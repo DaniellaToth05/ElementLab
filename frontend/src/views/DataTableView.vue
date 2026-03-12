@@ -6,17 +6,24 @@
         <div class="button"><DateSelect></DateSelect></div>
         <div class="button"><DateSelect></DateSelect></div>
         </div>
-        <div class="button"><DateSelect></DateSelect></div> 
+        <div class="button"><Button @click="show" content="Search"></Button></div> 
     </div>
+    <DataTable :show-rows="searched"></DataTable>
     
-    <DataTable></DataTable>
     </div>
 </template>
 
 <script setup lang="ts">
+import Button from '@/components/Button.vue';
 import DataTable from '@/components/DataTable.vue';
 import DateSelect from '@/components/DateSelect.vue';
+import { ref } from 'vue'
 
+const searched = ref(false)
+
+function show() {
+  searched.value = true;
+}
 </script>
 
 <style scoped>
