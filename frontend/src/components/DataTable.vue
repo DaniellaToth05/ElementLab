@@ -77,7 +77,7 @@ h2 {
     border-width: 1px;
     border-radius: 5px;
     background: rgb(255, 255, 255);
-    width:80%;
+    width:100%;
     padding-bottom: 20px;
 }
 
