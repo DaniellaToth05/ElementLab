@@ -9,6 +9,7 @@
         </div>
         <div class="button"><Button @click="show" content="Search"></Button></div> 
     </div>
+    
     <DataTable :show-rows="searched"></DataTable>
     
     </div>
