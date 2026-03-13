@@ -3,8 +3,8 @@
     <div class="historicalPage">
     <div class="buttonBar">
         <div class="searchTools">
-        <div class="button"><DateSelect></DateSelect></div>
-        <div class="button"><DateSelect></DateSelect></div>
+        <DateSelect></DateSelect>
+        <MapSelect input-mode></MapSelect>
         </div>
         <div class="button"><Button @click="show" content="Search"></Button></div> 
     </div>
@@ -17,6 +17,7 @@
 import Button from '@/components/Button.vue';
 import DataTable from '@/components/DataTable.vue';
 import DateSelect from '@/components/DateSelect.vue';
+import MapSelect from '@/components/MapSelect.vue'
 import { ref } from 'vue'
 
 const searched = ref(false)
@@ -50,7 +51,5 @@ function show() {
 .searchTools {
     display: flex;
 }
-/* .button{
-    width:50%
-} */
+
 </style>

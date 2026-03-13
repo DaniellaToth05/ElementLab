@@ -26,10 +26,10 @@ const y_steps: number[] = [0, 0, 4, 9, 17, 22, 25, 24, 22, 14, 8, 1]
 
     <section class="controls">
       <DateSelect />
-      <MapSelect />
+      <MapSelect input-mode/>
 
       <div class="buttons">
-        <Button content = "Predict Weather" @click = "show">
+        <Button content = "Generate Graph" @click = "show">
 
         </Button>
       </div>
