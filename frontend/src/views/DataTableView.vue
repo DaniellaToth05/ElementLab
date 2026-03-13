@@ -4,8 +4,8 @@
     <h1 class="title">Historical Data</h1>
     <div class="buttonBar">
         <div class="searchTools">
-        <DateSelect></DateSelect>
-        <MapSelect input-mode></MapSelect>
+          <DateSelect></DateSelect>
+          <MapSelect input-mode></MapSelect>
         </div>
         <div class="button"><Button @click="show" content="Search"></Button></div> 
     </div>
@@ -59,7 +59,11 @@ function show() {
   margin-bottom: 10px;
 }
 .searchTools {
-    display: flex;
+  display: grid;
+  grid-template-columns: 280px 320px 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
 }
 
 </style>
