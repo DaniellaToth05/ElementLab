@@ -4,6 +4,7 @@
     range
     format="yyyy-MM-dd"
     placeholder="Choose a date range"
+    :time-config="{ enableTimePicker: false }"
   />
     
 </template>
