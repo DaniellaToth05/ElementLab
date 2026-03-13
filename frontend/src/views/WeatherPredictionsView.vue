@@ -17,7 +17,7 @@ const show_graph = ref(false)
 
     <section class="controls">
       <DateSelect />
-      <MapSelect />
+      <MapSelect input-mode />
 
       <div class="buttons">
         <Button content = "Predict Weather" @click = "show"></Button>

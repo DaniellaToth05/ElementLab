@@ -4,14 +4,12 @@
     </button>
 </template>
 
-<script>
-export default {
-    name: 'AppButton',
+<script  setup lang="ts">
 
-    props: {
-        content: String
-    }
-}
+defineProps<{
+  content: string
+}>()
+
 </script>
 
 <style scoped>

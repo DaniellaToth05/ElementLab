@@ -1,5 +1,9 @@
 <script setup lang="ts">
 
+const props = defineProps<{
+  showRows: boolean
+}>()
+
 </script>
 
 <template>
@@ -12,19 +16,19 @@
     <div class="tableHeader"><h1>Low</h1></div>
     </div>
 
-    <div class="row">
+    <div class="row" v-if="showRows">
     <div class="tableBody"><h2>April 21, 2012</h2></div>
     <div class="tableBody"><h2>1.2mm</h2></div>
     <div class="tableBody"><h2>14ºC</h2></div>
     <div class="tableBody"><h2>7ºC</h2></div>
     </div>
-    <div class="row">
+    <div class="row" v-if="showRows">
     <div class="tableBody"><h2>April 22, 2012</h2></div>
     <div class="tableBody"><h2>0mm</h2></div>
     <div class="tableBody"><h2>12ºC</h2></div>
     <div class="tableBody"><h2>4ºC</h2></div>
     </div>
-    <div class="row">
+    <div class="row" v-if="showRows">
     <div class="tableBody"><h2>April 23, 2012</h2></div>
     <div class="tableBody"><h2>0.6mm</h2></div>
     <div class="tableBody"><h2>18ºC</h2></div>
@@ -77,7 +81,7 @@ h2 {
     border-width: 1px;
     border-radius: 5px;
     background: rgb(255, 255, 255);
-    width:80%;
+    width:100%;
     padding-bottom: 20px;
 }
 
