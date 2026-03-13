@@ -4,14 +4,20 @@ import MapSelect from '../components/MapSelect.vue'
 import DateSelect from '../components/DateSelect.vue'
 import WeatherWidget from '../components/WeatherWidget.vue'
 import Graph from '../components/Graph.vue'
+import {ref} from 'vue'
 
 
 </script>
 
 
 <script lang = "ts">
-const x_steps: string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep']
-const y_steps: number[] = [10, 41, 35, 51, 49, 62, 69, 91, 148]
+
+const show_graph = ref(false)
+function show() {
+    show_graph.value = true
+}
+const x_steps: string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const y_steps: number[] = [0, 0, 4, 9, 17, 22, 25, 24, 22, 14, 8, 1]
 </script>
 
 <template>
@@ -23,16 +29,15 @@ const y_steps: number[] = [10, 41, 35, 51, 49, 62, 69, 91, 148]
       <MapSelect />
 
       <div class="buttons">
-        <Button content = "Predict Weather" ></Button>
+        <Button content = "Predict Weather" @click = "show">
+
+        </Button>
       </div>
     </section>
 
     <section class="content">
       <div class="widget-wrap">
-        <h1> here should be a graph </h1>
-        <Graph graph_title = "High Temp per Month" y_axis = "High Temp (°C)" :x_axis_steps = "x_steps" :y_axis_values = "y_steps"></Graph>
-        <!-- <WeatherWidget /> -->
-        <h1> here should be a graph </h1>
+        <Graph v-if = "show_graph" graph_title = "Average Daily High Temp per Month" y_axis = "High Temp (°C)" :x_axis_steps = "x_steps" :y_axis_values = "y_steps"></Graph>
       </div>
     </section>
   </main>
