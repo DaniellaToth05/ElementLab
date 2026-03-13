@@ -2,7 +2,8 @@
   <div class="widget">
     <div class="summary">
       <div class="iconWrap" aria-hidden="true">
-        <IconLightRain />
+        <img class="icon" src = "../assets/Light_Rain.svg">
+        <!-- <IconLightRain /> -->
       </div>
 
       <div class="main">
@@ -29,7 +30,7 @@
 </template>
 
 <script setup>
-import IconLightRain from './icons/IconLightRain.vue'
+// import IconLightRain from '../assets/LightRain.vue'
 
 defineProps({
   temp_low: { type: Number, default: 7 },
@@ -42,6 +43,11 @@ defineProps({
 </script>
 
 <style scoped>
+.icon{
+  height: 200px;
+}
+
+
 .widget {
   --widget-border: #e3e7eb;
   --widget-text: #1f1f1f;

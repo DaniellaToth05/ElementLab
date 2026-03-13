@@ -1,6 +1,7 @@
 <template>
 
     <div class="historicalPage">
+    <h1 class="title">Historical Data</h1>
     <div class="buttonBar">
         <div class="searchTools">
         <DateSelect></DateSelect>
@@ -29,14 +30,22 @@ function show() {
 
 <style scoped>
 
+.title {
+  margin: 0 0 18px 0;
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f1f1f;
+}
+
 .historicalPage{
   display: flex;
   flex-direction: column;
-  width: 90%;
+  width: 100%;
   height: 100%;
   background: #F5F5F5;
-  justify-content: center;
-  align-items: center;
+  padding: 28px 34px;
+  /* justify-content: center; */
+  /* align-items: center; */
   margin: 0 auto;
 
 }
