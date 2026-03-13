@@ -14,7 +14,7 @@ import WeatherWidget from '../components/WeatherWidget.vue'
       <MapSelect />
 
       <div class="buttons">
-        <Button>Predict Weather</Button>
+        <Button content = "Predict Weather"></Button>
       </div>
     </section>
 

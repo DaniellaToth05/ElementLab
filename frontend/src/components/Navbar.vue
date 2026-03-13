@@ -33,13 +33,13 @@
                 text="Visualization Tool"
                 :selected= "selectedTab === 'Visualization Tool'"
                 @click="select('Visualization Tool')"
-                route='/' />
+                route='/visualization' />
             <NavButton 
                 :icon_path = "MLIcon" 
                 text="ML Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
-                route='ml/' />
+                route='/ml' />
             <NavButton 
                 :icon_path = "HistoricalIcon"
                 text="Historical Data"

@@ -18,7 +18,7 @@ Example usage:
 -->
 
 <script setup lang="ts">
-    import VueApexCharts from 'apexcharts'
+    import VueApexCharts from 'vue3-apexcharts'
     import type { ApexOptions } from 'apexcharts'
     import { reactive, computed } from 'vue'
     import { ref } from 'vue'
