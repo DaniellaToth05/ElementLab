@@ -2,7 +2,6 @@
 import Button from '../components/Button.vue'
 import MapSelect from '../components/MapSelect.vue'
 import DateSelect from '../components/DateSelect.vue'
-import WeatherWidget from '../components/WeatherWidget.vue'
 import Graph from '../components/Graph.vue'
 import {ref} from 'vue'
 
