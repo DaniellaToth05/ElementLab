@@ -19,8 +19,6 @@
 
 <template>
     <div class="navbar">
-        <img class="logo" src = '../assets/Vector_Logo.svg' alt="Element Lab Logo">
-
         <div class= "nav_btns">
             <NavButton 
                 :icon_path = "HomeIcon" 
@@ -33,13 +31,16 @@
                 text="Visualization Tool"
                 :selected= "selectedTab === 'Visualization Tool'"
                 @click="select('Visualization Tool')"
-                route='/' />
+                route='/vis' />
+
+            <img class="logo" src = '../assets/Vector_Logo.svg' alt="Element Lab Logo">
+
             <NavButton 
                 :icon_path = "MLIcon" 
                 text="ML Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
-                route='ml/' />
+                route='/ml' />
             <NavButton 
                 :icon_path = "HistoricalIcon"
                 text="Historical Data"
@@ -57,20 +58,21 @@
 .navbar{
     border-right: 1px solid #E5E9EC;
     background: white;
-    width: 100%; 
-    display: flex;
-    flex-direction: column;
+    width: 100vw;
+    display:flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .logo{
-    width: 90%;
-    margin: 4rem auto 3rem auto;
+    height: 50%;
+    margin: 0 3rem;
+    /* margin: 4rem auto 3rem auto; */
 }
 
 .nav_btns{
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }
 

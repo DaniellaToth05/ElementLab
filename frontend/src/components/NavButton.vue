@@ -31,7 +31,7 @@ defineProps<{
 <style scoped>
 
 .link{
-    width:95%;
+    width:fit-content;
     border-radius: 10px;
     display: flex;
     justify-content: center;
@@ -45,6 +45,8 @@ defineProps<{
     gap: 0.75rem;
     display: flex;
     align-items: center;
+    white-space: nowrap;
+    margin:1rem;
 }
 
 .selected_container{
@@ -59,7 +61,7 @@ defineProps<{
     color: #262626;
     font-size: 1rem;
     font-weight: 500;
-    
+    padding-right: 1rem;
 }
 .selected_text{
     color: white;
