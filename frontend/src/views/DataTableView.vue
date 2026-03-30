@@ -4,11 +4,12 @@
     <h1 class="title">Historical Data</h1>
     <div class="buttonBar">
         <div class="searchTools">
-        <div class="button"><DateSelect></DateSelect></div>
-        <div class="button"><DateSelect></DateSelect></div>
+          <DateSelect></DateSelect>
+          <MapSelect input-mode></MapSelect>
         </div>
         <div class="button"><Button @click="show" content="Search"></Button></div> 
     </div>
+    
     <DataTable :show-rows="searched"></DataTable>
     
     </div>
@@ -18,6 +19,7 @@
 import Button from '@/components/Button.vue';
 import DataTable from '@/components/DataTable.vue';
 import DateSelect from '@/components/DateSelect.vue';
+import MapSelect from '@/components/MapSelect.vue'
 import { ref } from 'vue'
 
 const searched = ref(false)
@@ -57,9 +59,11 @@ function show() {
   margin-bottom: 10px;
 }
 .searchTools {
-    display: flex;
+  display: grid;
+  grid-template-columns: 280px 320px 1fr;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
 }
-/* .button{
-    width:50%
-} */
+
 </style>

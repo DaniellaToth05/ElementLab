@@ -84,11 +84,14 @@ h2 {
     width:100%;
     padding-bottom: 20px;
 }
-
 .tableHeader {
-
-    width:25%;
+  margin: 0 0 18px 0;
+  font-size: 1rem!important;
+  font-weight: 800;
+  color: #1f1f1f;
+  width:25%
 }
+
 
 .tableBody{
     width:25%;

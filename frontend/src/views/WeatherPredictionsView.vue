@@ -3,6 +3,12 @@ import Button from '../components/Button.vue'
 import MapSelect from '../components/MapSelect.vue'
 import DateSelect from '../components/DateSelect.vue'
 import WeatherWidget from '../components/WeatherWidget.vue'
+import {ref} from 'vue'
+
+const show_graph = ref(false)
+  function show() {
+    show_graph.value = true
+  }
 </script>
 
 <template>
@@ -11,15 +17,15 @@ import WeatherWidget from '../components/WeatherWidget.vue'
 
     <section class="controls">
       <DateSelect />
-      <MapSelect />
+      <MapSelect input-mode />
 
       <div class="buttons">
-        <button>Predict Weather</button>
+        <Button content = "Predict Weather" @click = "show"></Button>
       </div>
     </section>
 
     <section class="content">
-      <div class="widget-wrap">
+      <div v-if = "show_graph" class="widget-wrap">
         <WeatherWidget />
       </div>
     </section>

@@ -31,10 +31,7 @@
                 text="Visualization Tool"
                 :selected= "selectedTab === 'Visualization Tool'"
                 @click="select('Visualization Tool')"
-                route='/vis' />
-
-            <img class="logo" src = '../assets/Vector_Logo.svg' alt="Element Lab Logo">
-
+                route='/visualization' />
             <NavButton 
                 :icon_path = "MLIcon" 
                 text="ML Predictions" 
