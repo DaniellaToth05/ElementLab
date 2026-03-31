@@ -3,6 +3,7 @@
     import { ref } from 'vue'
     import HomeIcon from '../assets/Home.svg'
     import VisualizationIcon from "../assets/Visualization_Tool.svg"
+    import InfoIcon from "../assets/Info.svg"
     import MLIcon from "../assets/ML_Predictions.svg"
     import HistoricalIcon from "../assets/Historical_Data.svg"
     
@@ -19,8 +20,6 @@
 
 <template>
     <div class="navbar">
-        <img class="logo" src = '../assets/Vector_Logo.svg' alt="Element Lab Logo">
-
         <div class= "nav_btns">
             <NavButton 
                 :icon_path = "HomeIcon" 
@@ -29,23 +28,24 @@
                 @click="select('Home')"
                 route='/'/>
             <NavButton 
-                :icon_path = "VisualizationIcon"
-                text="Visualization Tool"
-                :selected= "selectedTab === 'Visualization Tool'"
-                @click="select('Visualization Tool')"
-                route='/visualization' />
-            <NavButton 
                 :icon_path = "MLIcon" 
                 text="ML Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
                 route='/ml' />
+            <img class="logo" src="../assets/Vector_Logo.svg">
             <NavButton 
                 :icon_path = "HistoricalIcon"
                 text="Historical Data"
                 :selected="selectedTab === 'Historical Data'"
                 @click="select('Historical Data')"
                 route='/historical' />
+            <NavButton 
+                :icon_path = "InfoIcon"
+                text="About"
+                :selected= "selectedTab === 'About'"
+                @click="select('About')"
+                route='/about' />
         </div>
 
     </div>
@@ -57,20 +57,21 @@
 .navbar{
     border-right: 1px solid #E5E9EC;
     background: white;
-    width: 100%; 
-    display: flex;
-    flex-direction: column;
+    width: 100vw;
+    display:flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .logo{
-    width: 90%;
-    margin: 4rem auto 3rem auto;
+    height: 50%;
+    margin: 0 3rem;
+    /* margin: 4rem auto 3rem auto; */
 }
 
 .nav_btns{
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }
 

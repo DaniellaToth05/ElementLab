@@ -3,36 +3,45 @@ import Button from '../components/Button.vue'
 import MapSelect from '../components/MapSelect.vue'
 import DateSelect from '../components/DateSelect.vue'
 import WeatherWidget from '../components/WeatherWidget.vue'
+import FilterArea from '@/components/FilterArea.vue'
 import {ref} from 'vue'
 
 const show_graph = ref(false)
   function show() {
     show_graph.value = true
   }
+
 </script>
 
 <template>
   <main class="page">
-    <h1 class="title">ML Predictions</h1>
+    <FilterArea class="filter" :show_limits="false" button_text="Predict Weather"/>
 
-    <section class="controls">
-      <DateSelect />
-      <MapSelect input-mode />
+    <div class="main_content">
+      <h1 class="title">ML Predictions</h1>
 
-      <div class="buttons">
-        <Button content = "Predict Weather" @click = "show"></Button>
-      </div>
-    </section>
-
-    <section class="content">
-      <div v-if = "show_graph" class="widget-wrap">
-        <WeatherWidget />
-      </div>
-    </section>
+      <section class="content">
+        <div class="widget-wrap">
+          <WeatherWidget />
+        </div>
+        <!-- <div class="default_div" v-else>
+          <h2 class="default_msg">Select a Date Range and Location to Predict Conditions</h2>
+        </div> -->
+      </section>
+    </div>
   </main>
 </template>
 
 <style scoped>
+
+.main_content{
+  margin-left: 2rem;
+}
+
+.default_msg{
+  margin: 0 auto;
+}
+
 .page {
   min-height: 100vh;
   background: #f5f5f5;
@@ -40,6 +49,9 @@ const show_graph = ref(false)
   flex-direction: column;
   padding: 28px 34px;
   box-sizing: border-box;
+
+  display: grid;
+  grid-template-columns: 20% 1fr;
 }
 
 .title {

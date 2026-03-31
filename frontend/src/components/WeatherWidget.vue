@@ -47,13 +47,12 @@ defineProps({
   height: 200px;
 }
 
-
 .widget {
   --widget-border: #e3e7eb;
   --widget-text: #1f1f1f;
 
-  width: 100%;
-  min-height: 580px;
+  width: 98%;
+  min-height: 60vh;
   box-sizing: border-box;
 
   display: flex;
@@ -96,7 +95,7 @@ defineProps({
 
 .temp {
   margin: 0;
-  font-size: 100px;
+  font-size: 80px;
   line-height: 0.92;
   font-weight: 800;
   letter-spacing: -2px;
@@ -115,8 +114,7 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: 22px;
-  min-width: 320px;
-  margin-left: 48px;
+  margin-left: 20px;
 }
 
 .line {

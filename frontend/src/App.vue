@@ -17,8 +17,8 @@ import Navbar from './components/Navbar.vue'
 <style scoped>
 
 .layout_wrapper{
-  display: grid;
-  grid-template-columns: 20% 1fr;
+  /* display: grid;
+  grid-template-columns: 20% 1fr; */
   min-height: 100vh;
 }
 
