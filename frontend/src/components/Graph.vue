@@ -76,7 +76,7 @@ Example usage:
     <apexchart 
       type="line" 
       height="500" 
-      width="1000"
+      width="900"
       :options="chartOptions" 
       :series="series"
     ></apexchart>

@@ -8,7 +8,6 @@ import Navbar from '../components/Navbar.vue'
 <template>
   <main> 
     <div class="homepage">
-
       <img src="../assets/Sunny_Cloud.svg" alt="Main Page Icon">
       <div class="right_col">
         <img class="logo" src="../assets/Vector_Logo.svg" alt="Element Lab Logo">
@@ -21,6 +20,7 @@ import Navbar from '../components/Navbar.vue'
 <style scoped>
 
 .homepage{
+  margin-top:10%;
   width: 100%;
   height: 100%;
   background: #F5F5F5;

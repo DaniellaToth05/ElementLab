@@ -3,6 +3,7 @@
     import { ref } from 'vue'
     import HomeIcon from '../assets/Home.svg'
     import VisualizationIcon from "../assets/Visualization_Tool.svg"
+    import InfoIcon from "../assets/Info.svg"
     import MLIcon from "../assets/ML_Predictions.svg"
     import HistoricalIcon from "../assets/Historical_Data.svg"
     
@@ -27,23 +28,24 @@
                 @click="select('Home')"
                 route='/'/>
             <NavButton 
-                :icon_path = "VisualizationIcon"
-                text="Visualization Tool"
-                :selected= "selectedTab === 'Visualization Tool'"
-                @click="select('Visualization Tool')"
-                route='/visualization' />
-            <NavButton 
                 :icon_path = "MLIcon" 
                 text="ML Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
                 route='/ml' />
+            <img class="logo" src="../assets/Vector_Logo.svg">
             <NavButton 
                 :icon_path = "HistoricalIcon"
                 text="Historical Data"
                 :selected="selectedTab === 'Historical Data'"
                 @click="select('Historical Data')"
                 route='/historical' />
+            <NavButton 
+                :icon_path = "InfoIcon"
+                text="About"
+                :selected= "selectedTab === 'About'"
+                @click="select('About')"
+                route='/about' />
         </div>
 
     </div>

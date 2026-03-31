@@ -1,16 +1,14 @@
 <template>
 
     <div class="historicalPage">
-    <h1 class="title">Historical Data</h1>
-    <div class="buttonBar">
-        <div class="searchTools">
-          <DateSelect></DateSelect>
-          <MapSelect input-mode></MapSelect>
-        </div>
-        <div class="button"><Button @click="show" content="Search"></Button></div> 
+    <FilterArea class="filter" :show_limits="true" button_text="View Data"></FilterArea>
+
+    <div class="main_container">
+      <h1 class="title">Historical Data</h1>
+      
+      <DataTable :show-rows="searched"></DataTable>
+      
     </div>
-    
-    <DataTable :show-rows="searched"></DataTable>
     
     </div>
 </template>
@@ -19,6 +17,7 @@
 import Button from '@/components/Button.vue';
 import DataTable from '@/components/DataTable.vue';
 import DateSelect from '@/components/DateSelect.vue';
+import FilterArea from '@/components/FilterArea.vue';
 import MapSelect from '@/components/MapSelect.vue'
 import { ref } from 'vue'
 
@@ -30,6 +29,10 @@ function show() {
 </script>
 
 <style scoped>
+
+.main_container{
+  padding-left: 2rem;
+}
 
 .title {
   margin: 0 0 18px 0;
@@ -49,6 +52,8 @@ function show() {
   /* align-items: center; */
   margin: 0 auto;
 
+  display: grid;
+  grid-template-columns: 20% 1fr;
 }
 
 .buttonBar{

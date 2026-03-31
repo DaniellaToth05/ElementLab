@@ -45,33 +45,33 @@ const props = defineProps<{
 h1 {
     color: #262626;
     text-align: center;
-    font-weight: bold;
+    font-weight:600;
+    font-size: 1.5rem;
 }
 h2 {
     color: #262626;
     text-align: center;
     font-weight: normal;
-
 }
 
 .hrow {
-    width:90%;
+    width:100%;
     display:flex;
-    margin-top:20px;
-    flex-direction:row;
+    margin-top: 1rem;
+    flex-direction: row;
+    /* justify-content: space-between; */
+    /* align-items: space-between; */
     margin-left: auto;
     margin-right: auto;
+    border-bottom: 1px solid #aaaaaa;
+    margin-bottom: 0.5rem;
 }
 .row {
-    width:90%;
+    width:95%;
     display:flex;
     margin-top:10px;
     flex-direction:row;
-    border-style: solid;
-    border-color: #EBEBEB;
-    border-width: 1px;
-    border-radius:5px;
-    background: #EBEBEB;
+    border-bottom: 1px solid #E5E9EC;
     margin-left: auto;
     margin-right: auto;
 }
@@ -80,7 +80,7 @@ h2 {
     border-color: #E5E9EC;
     border-width: 1px;
     border-radius: 5px;
-    background: rgb(255, 255, 255);
+    background: #F5F5F5;
     width:100%;
     padding-bottom: 20px;
 }
@@ -92,13 +92,8 @@ h2 {
   width:25%
 }
 
-
 .tableBody{
     width:25%;
-
-
-
 }
-
 
 </style>

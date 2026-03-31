@@ -14,11 +14,11 @@ a,
   padding: 3px;
 }
 
-@media (hover: hover) {
+/* @media (hover: hover) {
   a:hover {
     background: linear-gradient(90deg,rgba(112, 101, 237, 0.2) 0%, rgba(62, 164, 249, 0.2) 100%);
   }
-}
+} */
 
 /* @media (min-width: 1024px) {
   body {
