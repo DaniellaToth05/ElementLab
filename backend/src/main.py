@@ -33,9 +33,9 @@ def get_historical(
             {"tLong": tLon,"tLat": tLat, "startRange":startDate})
         # Selects station based on parameters.
         results = ( conn.execute(text("""SELECT station_name,date_time, min_temp_c, max_temp_c, total_precip_mm FROM weather_data 
-                                 WHERE station_name = :station
-                                 AND date_time BETWEEN :startRange AND :endRange LIMIT :limit"""), 
-                                 {"station": result.one().station_name,"startRange":startDate,"endRange":endDate,"limit":limit}))
+            WHERE station_name = :station
+            AND date_time BETWEEN :startRange AND :endRange LIMIT :limit"""), 
+            {"station": result.one().station_name,"startRange":startDate,"endRange":endDate,"limit":limit}))
         table = results.mappings().all()
         return table #returns as JSON
 
