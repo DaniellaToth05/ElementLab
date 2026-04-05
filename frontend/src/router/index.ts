@@ -6,6 +6,7 @@ import DataTableView from '@/views/DataTableView.vue'
 import WeatherPredictionsView from '../views/WeatherPredictionsView.vue'
 // import DataTableView from '../views/DataTableView.vue'
 import HistoricalData from '@/views/HistoricalData.vue'
+import MapView from '@/views/MapView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -35,6 +36,11 @@ const router = createRouter({
       name: 'about',
       component: () => import('../views/AboutView.vue'),
     },
+    {
+      path: '/map',
+      name: 'map',
+      component: MapView
+    }
   ],
 })
 
