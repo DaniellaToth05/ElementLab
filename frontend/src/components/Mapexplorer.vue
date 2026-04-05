@@ -39,7 +39,18 @@
     </div>
 
     <!-- Map -->
-    <div ref="mapEl" class="map"></div>
+    <div class="map-wrap">
+      <div ref="mapEl" class="map"></div>
+
+      <div class="legend map-legend" aria-label="Temperature color scale">
+        <div class="legend-title">Temperature Scale (C)</div>
+        <div class="legend-gradient"></div>
+        <div class="legend-labels">
+          <span>{{ TEMP_MIN }}C</span>
+          <span>{{ TEMP_MAX }}C</span>
+        </div>
+      </div>
+    </div>
 
   </div>
 </template>
@@ -91,6 +102,8 @@ const circleReferences: any[] = [];
 var circleResponse: CircleResult[] = [];
 
 var ready = false;
+const TEMP_MIN = -10;
+const TEMP_MAX = 20;
 
 function loadLeaflet() {
   return new Promise<void>(resolve => {
@@ -169,10 +182,8 @@ function onBlur() {
 }
 
 function temperatureToColor(tempC: number): string {
-  const minTemp = -10;
-  const maxTemp = 20;
-  const clamped = Math.min(maxTemp, Math.max(minTemp, tempC));
-  const t = (clamped - minTemp) / (maxTemp - minTemp);
+  const clamped = Math.min(TEMP_MAX, Math.max(TEMP_MIN, tempC));
+  const t = (clamped - TEMP_MIN) / (TEMP_MAX - TEMP_MIN);
 
   // Hue 220 ~= deep blue for cold, hue 0 ~= deep red for hot.
   const hue = Math.round(220 * (1 - t));
@@ -251,6 +262,37 @@ onBeforeUnmount(() => {
   gap: 12px;
 }
 
+.legend {
+  padding: 8px 10px;
+  border: 1px solid #e5e9ec;
+  border-radius: 8px;
+  background: rgba(250, 251, 252, 0.95);
+  width: 220px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.legend-title {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.legend-gradient {
+  height: 12px;
+  border-radius: 999px;
+  border: 1px solid #d8dde4;
+  background: linear-gradient(90deg, hsl(220, 85%, 38%), hsl(0, 85%, 38%));
+}
+
+.legend-labels {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #4b5563;
+}
+
 .search-input-wrap {
   position: relative;
   flex: 1;
@@ -301,8 +343,20 @@ onBeforeUnmount(() => {
   color: #999;
 }
 
-.map {
+.map-wrap {
+  position: relative;
   flex: 1;
+}
+
+.map {
+  height: 100%;
+}
+
+.map-legend {
+  position: absolute;
+  right: 16px;
+  bottom: 90px;
+  z-index: 500;
 }
 
 @media (max-width: 900px) {
@@ -314,6 +368,12 @@ onBeforeUnmount(() => {
   .date-select {
     width: 100%;
     flex: 1 1 auto;
+  }
+
+  .map-legend {
+    right: 10px;
+    bottom: 10px;
+    width: 200px;
   }
 }
 </style>
