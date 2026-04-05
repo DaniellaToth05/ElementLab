@@ -17,19 +17,19 @@
         </div>
         <div v-else-if="view == 'chart'">
             <div class="button_container">
-                <div @click="toggleLine('precipitation')" :class="['chart_var', {'active_line': isActive('precipitation')}]">
+                <div @click="toggleLine('precipitation')" :class="['chart_var', 'purple', {'active_line_purple': isActive('precipitation')}]">
                     <div class="dot" style="background-color: #7065ED"></div>
                     <p :class= "{'active_text': isActive('precipitation')}">Precipitation</p>
                 </div>
-                <div @click="toggleLine('high_temp')" :class="['chart_var', {'active_line': isActive('high_temp')}]">
+                <div @click="toggleLine('high_temp')" :class="['chart_var', 'blue', {'active_line_blue': isActive('high_temp')}]">
                     <div class="dot" style="background-color: #3EA4F9"></div>
                     <p :class= "{'active_text': isActive('high_temp')}">High Temp</p>
                 </div>
-                <div @click="toggleLine('low_temp')" :class="['chart_var', {'active_line': isActive('low_temp')}]">
+                <div @click="toggleLine('low_temp')" :class="['chart_var', 'green', {'active_line_green': isActive('low_temp')}]">
                     <div class="dot" style="background-color: #12DDC9"></div>
                     <p :class= "{'active_text': isActive('low_temp')}">Low Temp</p>
                 </div>
-                <div @click="toggleLine('avg_temp')" :class="['chart_var', {'active_line': isActive('avg_temp')}]">
+                <div @click="toggleLine('avg_temp')" :class="['chart_var', 'orange', {'active_line_orange': isActive('avg_temp')}]">
                     <div class="dot" style="background-color: #FFB224"></div>
                     <p :class= "{'active_text': isActive('avg_temp')}">Average Temp</p>
                 </div>
@@ -89,6 +89,7 @@ p{
 }
 .active_text{
     font-weight: 600;
+    /* color: #F5F5F5; */
 }
 
 .dot{
@@ -98,9 +99,20 @@ p{
     border-radius: 9999px;
 }
 
-.active_line{
-    background-color: white;
+.active_line_purple{
+    background-color: #7065ed7e;
+    border: none;
 }
+.active_line_blue{
+    background-color: #3ea5f98f;
+}
+.active_line_green{
+    background-color: #12ddc983;
+}
+.active_line_orange{
+    background-color: #ffb22480;
+}
+
 
 .button_container{
     display:flex;
@@ -113,8 +125,22 @@ p{
     justify-content: center;
     align-items: center;
     padding:5px 7px;
-    border-radius: 10px;
-    border: 1px solid rgb(31, 31, 31);
+    border-radius: 100px;
+    /* border: 1px solid rgb(31, 31, 31); */
+}
+
+.purple{
+    border: 1px solid #7065ED;
+}
+.blue{
+    border: 1px solid #3EA4F9;
+}
+.green{
+    border: 1px solid #12DDC9;
+    color: black;
+}
+.orange{
+    border: 1px solid #FFB224;
 }
 
 .header{
