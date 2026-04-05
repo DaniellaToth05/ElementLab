@@ -50,8 +50,9 @@ def read_root():
 def read_item(item_id: int, q: Union[str, None] = None):
     return {"item_id": item_id, "q": q}
 
-# SAMPLE: http://127.0.0.1:8000/predict-weather/43.5433/-80.2456/2026-05-01/2026-06-01
-@app.get("/predict-weather/{target_lat}/{target_lon}/{date_start}/{date_end}")
+
+# SAMPLE: http://127.0.0.1:8000/predict-weather/?target_lat=43.5433&target_lon=-80.2456&date_start=2026-05-01&date_end=2026-06-01
+@app.get("/predict-weather/")
 def predict_weather(
     target_lat: float, 
     target_lon: float, 
@@ -59,12 +60,7 @@ def predict_weather(
     date_end: datetime
 ):
 
-    validate_prediction_request(
-        target_lat = target_lat, 
-        target_lon = target_lon, 
-        date_start = date_start, 
-        date_end = date_end
-    )
+    print("Starting ML request...")
 
     (agg_prediction, _) = run_prediction_request(
         target_lat = target_lat, 
@@ -74,14 +70,3 @@ def predict_weather(
     )
 
     return agg_prediction
-
-def validate_prediction_request(target_lat, target_lon, date_start, date_end):
-
-    if not target_lat:
-        raise HTTPException(status_code = 400, detail = "missing target latitude")
-    if not target_lon:
-        raise HTTPException(status_code = 400, detail = "missing target longitude")
-    if not date_start:
-        raise HTTPException(status_code = 400, detail = "missing start date")
-    if not date_end:
-        raise HTTPException(status_code = 400, detail = "missing end date")
