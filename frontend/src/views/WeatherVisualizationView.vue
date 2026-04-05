@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import Button from '../components/Button.vue'
-import MapSelect from '../components/MapSelect.vue'
-import DateSelect from '../components/DateSelect.vue'
+import MapSelect, { type SelectedLocation } from '../components/MapSelect.vue'
+import DateSelect, { type DateValue } from '../components/DateSelect.vue'
 import Graph from '../components/Graph.vue'
 import {ref} from 'vue'
 
-
+const selectedRange = ref<DateValue>(null);
+const selectedLocation = ref<SelectedLocation>;
 </script>
 
 
@@ -24,8 +25,8 @@ const y_steps: number[] = [0, 0, 4, 9, 17, 22, 25, 24, 22, 14, 8, 1]
     <h1 class="title">Visualization Tool</h1>
 
     <section class="controls">
-      <DateSelect />
-      <MapSelect input-mode/>
+      <DateSelect v-model="selectedRange" />
+      <MapSelect input-mode v-model="selectedLocation"/>
 
       <div class="buttons">
         <Button content = "Generate Graph" @click = "show">

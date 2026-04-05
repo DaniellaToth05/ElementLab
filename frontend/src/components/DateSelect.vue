@@ -13,7 +13,7 @@ import { VueDatePicker } from '@vuepic/vue-datepicker';
 import '@vuepic/vue-datepicker/dist/main.css';
 import { computed } from 'vue';
 
-type DateValue = Date | [Date, Date] | null;
+export type DateValue = Date | [Date, Date] | null;
 
 const props = withDefaults(defineProps<{
   modelValue?: DateValue;

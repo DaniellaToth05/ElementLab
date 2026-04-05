@@ -48,8 +48,6 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import DateSelect, { type DateValue } from './DateSelect.vue';
 
-
-
 type NominatimResult = {
   display_name: string;
   lat: string;
@@ -158,7 +156,7 @@ function onBlur() {
 }
 
 async function getCircles() {
-  const response = await fetch(`http://127.0.0.1:8000/map-data/?date=2023-01-01`);
+  const response = await fetch(`http://127.0.0.1:8000/map-data/?date=${selectedDate}`);
   const data = (await response.json()) as Array<{
     latitude_y: number;
     longitude_x: number;
