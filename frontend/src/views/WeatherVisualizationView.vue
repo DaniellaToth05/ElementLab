@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import Button from '../components/Button.vue'
 import MapSelect, { type SelectedLocation } from '../components/MapSelect.vue'
-import DateSelect, { type DateValue } from '../components/DateSelect.vue'
+import DateSelect from '../components/DateSelect.vue'
 import Graph from '../components/Graph.vue'
 import {ref} from 'vue'
 
-const selectedRange = ref<DateValue>(null);
+const selectedRange = ref<[Date, Date] | null>(null);
 const selectedLocation = ref<SelectedLocation>;
 </script>
 

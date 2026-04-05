@@ -77,7 +77,7 @@ const showSuggestions = ref<boolean>(false);
 const noResults = ref<boolean>(false);
 const lastQuery = ref<string>('');
 const debounceTimer = ref<ReturnType<typeof setTimeout> | null>(null);
-const selectedDate = ref<DateValue>(null);
+const selectedDate = ref<Date | null>(null);
 
 function loadLeaflet() {
   return new Promise<void>(resolve => {

@@ -1,10 +1,10 @@
 <script setup lang="ts">
     import { ref } from 'vue'
-    import DateSelect, { type DateValue } from './DateSelect.vue';
+    import DateSelect from './DateSelect.vue';
     import MapSelect, { type SelectedLocation } from './MapSelect.vue';
     import Button from './Button.vue';
 
-    const selectedRange = ref<DateValue>(null);
+    const selectedRange = ref<[Date, Date] | null>(null);
     const selectedLocation = ref<SelectedLocation>;
 import WeatherFilter from './WeatherFilter.vue';
 
