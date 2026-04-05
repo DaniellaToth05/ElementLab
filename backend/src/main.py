@@ -1,5 +1,5 @@
 from typing import Union, List
-import backend/experimental/model_v3.py
+from model_v3 import run_prediction_request
 from datetime import datetime
 
 from fastapi import FastAPI, HttpException
