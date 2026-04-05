@@ -57,12 +57,21 @@ type NominatimResult = {
 type MapInstance = {
   flyTo: (latLng: [number, number], zoom: number) => void;
   remove: () => void;
+  removeLayer: (layer: any) => void;
 };
 
 type MarkerInstance = {
   setLatLng: (latLng: [number, number]) => void;
   bindPopup: (content: string) => { openPopup: () => void };
 };
+
+type CircleResult = {
+  latitude_y: number;
+  longitude_x: number;
+  station_name: string;
+  mean_temp_c: number;
+  total_precip_mm: number;
+}
 
 defineOptions({
   name: 'MapExplorer',
@@ -78,6 +87,10 @@ const noResults = ref<boolean>(false);
 const lastQuery = ref<string>('');
 const debounceTimer = ref<ReturnType<typeof setTimeout> | null>(null);
 const selectedDate = ref<Date | null>(null);
+const circleReferences: any[] = [];
+var circleResponse: CircleResult[] = [];
+
+var ready = false;
 
 function loadLeaflet() {
   return new Promise<void>(resolve => {
@@ -155,37 +168,47 @@ function onBlur() {
   }, 150);
 }
 
+function temperatureToColor(tempC: number): string {
+  const minTemp = -10;
+  const maxTemp = 20;
+  const clamped = Math.min(maxTemp, Math.max(minTemp, tempC));
+  const t = (clamped - minTemp) / (maxTemp - minTemp);
+
+  // Hue 220 ~= deep blue for cold, hue 0 ~= deep red for hot.
+  const hue = Math.round(220 * (1 - t));
+  return `hsl(${hue}, 85%, 38%)`;
+}
+
 watch(selectedDate, () => {
-  getCircles();
+  updateCircles();
 });
 
-async function getCircles() {
+async function updateCircles() {
   const thisDate = selectedDate.value
 
   if (thisDate !== undefined && thisDate instanceof Date) {
     const response = await fetch(`http://127.0.0.1:8000/map-data/?date=${thisDate.toISOString().split('T')[0]}`);
-    const data = (await response.json()) as Array<{
-      latitude_y: number;
-      longitude_x: number;
-      station_name: string;
-    }>;
+    circleResponse = (await response.json())
 
-    console.log(data)
+    console.log(circleResponse)
 
-    if (!Array.isArray(data)) {
-      console.error("Expected array, got:", data);
-      return;
+    for (const item of circleReferences) {
+      map.value?.removeLayer(item);
     }
 
     const L = window.L;
-    for (const item of data) {
-      L.circle([item.latitude_y, item.longitude_x], {
-        color: 'red',
-        fillColor: '#f03',
+    for (const item of circleResponse) {
+      const newCircle = L.circle([item.latitude_y, item.longitude_x], {
+        color: temperatureToColor(item.mean_temp_c),
+        fillColor: temperatureToColor(item.mean_temp_c),
         fillOpacity: 0.5,
         radius: 5000
-      }).bindPopup(`<b>${item.station_name}</b><br>Lat: ${item.latitude_y}, Lon: ${item.longitude_x}`).addTo(map.value);
-    } 
+      }).bindPopup(`<b>${item.station_name}</b><br>Lat: ${item.latitude_y}, Lon: ${item.longitude_x}<br>Temp: ${item.mean_temp_c}C`).addTo(map.value);
+
+      circleReferences.push(newCircle);
+    }
+
+    ready = true;
   }
 }
 
@@ -197,7 +220,6 @@ onMounted(() => {
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map.value);
     marker.value = L.marker([43.5448, -80.2482]).addTo(map.value);
     marker.value?.bindPopup('Guelph, Ontario').openPopup();
-    getCircles();
   });
 });
 
