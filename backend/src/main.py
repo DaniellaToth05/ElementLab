@@ -39,16 +39,16 @@ def predict_weather(
         date_end = date_end
     )
 
-    agg_pred_dict = agg_prediction.to_dict
+    agg_pred_dict = agg_prediction.to_dict()
 
     prediction_results = {
-        aggregate_prediction: agg_pred_dict
+        aggregate_prediction: agg_pred_dict,
         daily_predictions: agg_pred_dict["daily_predictions"]
     }
 
     return prediction_results
 
-def validate_prediction_request(target_lat, atrget_lon, date_start, date_end):
+def validate_prediction_request(target_lat, target_lon, date_start, date_end):
 
     if not target_lat:
         raise HttpException(status_code = 400, detail = "missing target latitude")
