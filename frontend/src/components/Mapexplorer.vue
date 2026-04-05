@@ -30,7 +30,7 @@
           </ul>
         </div>
 
-        <DateSelect class="date-select" />
+        <DateSelect class="date-select" v-model="selectedDate" :isRange="false" />
       </div>
 
       <p v-if="noResults" class="no-results">
@@ -44,135 +44,138 @@
   </div>
 </template>
 
-<script>
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import DateSelect from './DateSelect.vue';
 
-export default {
+defineOptions({
   name: 'MapExplorer',
-  components: {
-    DateSelect,
-  },
+});
 
-  data() {
-    return {
-      map: null,
-      marker: null,
-      searchQuery: '',
-      suggestions: [],
-      showSuggestions: false,
-      noResults: false,
-      lastQuery: '',
-      debounceTimer: null,
-    };
-  },
+const mapEl = ref(null);
+const map = ref(null);
+const marker = ref(null);
+const searchQuery = ref('');
+const suggestions = ref([]);
+const showSuggestions = ref(false);
+const noResults = ref(false);
+const lastQuery = ref('');
+const debounceTimer = ref(null);
+const selectedDate = ref(null);
 
-  mounted() {
-    this.loadLeaflet().then(() => {
-      const L = window.L;
-      this.map = L.map(this.$refs.mapEl).setView([43.5448, -80.2482], 13);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(this.map);
-      this.marker = L.marker([43.5448, -80.2482]).addTo(this.map);
-      this.marker.bindPopup('Guelph, Ontario').openPopup();
-      this.getCircles()
-    });
-  },
+function loadLeaflet() {
+  return new Promise(resolve => {
+    if (window.L) return resolve();
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    document.head.appendChild(link);
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+    script.onload = resolve;
+    document.head.appendChild(script);
+  });
+}
 
-  beforeUnmount() {
-    if (this.map) this.map.remove();
-  },
+function onInput() {
+  noResults.value = false;
+  clearTimeout(debounceTimer.value);
+  if (!searchQuery.value.trim()) {
+    suggestions.value = [];
+    return;
+  }
+  debounceTimer.value = setTimeout(() => fetchSuggestions(), 300);
+}
 
-  methods: {
-    loadLeaflet() {
-      return new Promise(resolve => {
-        if (window.L) return resolve();
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-        document.head.appendChild(link);
-        const script = document.createElement('script');
-        script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-        script.onload = resolve;
-        document.head.appendChild(script);
-      });
-    },
+async function fetchSuggestions() {
+  const res = await fetch(
+    `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery.value + ', Ontario, Canada')}&countrycodes=ca&limit=5`
+  );
+  const data = await res.json();
+  suggestions.value = data.filter(r => r.display_name.includes('Ontario'));
+  showSuggestions.value = true;
+}
 
-    onInput() {
-      this.noResults = false;
-      clearTimeout(this.debounceTimer);
-      if (!this.searchQuery.trim()) { this.suggestions = []; return; }
-      this.debounceTimer = setTimeout(() => this.fetchSuggestions(), 300);
-    },
+async function searchPlace() {
+  const q = searchQuery.value.trim();
+  if (!q) return;
+  lastQuery.value = q;
+  suggestions.value = [];
+  const res = await fetch(
+    `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ', Ontario, Canada')}&countrycodes=ca&limit=1`
+  );
+  const data = await res.json();
+  const result = data.find(r => r.display_name.includes('Ontario'));
+  if (result) {
+    flyTo(result);
+    noResults.value = false;
+  } else {
+    noResults.value = true;
+  }
+}
 
-    async fetchSuggestions() {
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(this.searchQuery + ', Ontario, Canada')}&countrycodes=ca&limit=5`
-      );
-      const data = await res.json();
-      this.suggestions = data.filter(r => r.display_name.includes('Ontario'));
-      this.showSuggestions = true;
-    },
+function selectSuggestion(s) {
+  searchQuery.value = s.display_name.split(',')[0];
+  suggestions.value = [];
+  flyTo(s);
+}
 
-    async searchPlace() {
-      const q = this.searchQuery.trim();
-      if (!q) return;
-      this.lastQuery = q;
-      this.suggestions = [];
-      const res = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ', Ontario, Canada')}&countrycodes=ca&limit=1`
-      );
-      const data = await res.json();
-      const result = data.find(r => r.display_name.includes('Ontario'));
-      if (result) {
-        this.flyTo(result);
-        this.noResults = false;
-      } else {
-        this.noResults = true;
-      }
-    },
+function flyTo(place) {
+  const lat = parseFloat(place.lat);
+  const lng = parseFloat(place.lon);
+  map.value.flyTo([lat, lng], 13);
+  marker.value.setLatLng([lat, lng]);
+  marker.value.bindPopup(place.display_name.split(',').slice(0, 2).join(',')).openPopup();
+}
 
-    selectSuggestion(s) {
-      this.searchQuery = s.display_name.split(',')[0];
-      this.suggestions = [];
-      this.flyTo(s);
-    },
+function onFocus() {
+  showSuggestions.value = true;
+}
 
-    flyTo(place) {
-      const lat = parseFloat(place.lat);
-      const lng = parseFloat(place.lon);
-      this.map.flyTo([lat, lng], 13);
-      this.marker.setLatLng([lat, lng]);
-      this.marker.bindPopup(place.display_name.split(',').slice(0, 2).join(',')).openPopup();
-    },
+function onBlur() {
+  setTimeout(() => {
+    showSuggestions.value = false;
+  }, 150);
+}
 
-    onFocus() { this.showSuggestions = true; },
-    onBlur()  { setTimeout(() => { this.showSuggestions = false; }, 150); },
+async function getCircles() {
+  const response = await fetch(`http://127.0.0.1:8000/map-data/?date=2023-01-01`);
+  const data = await response.json();
 
-    async getCircles() {
+  console.log(data)
 
-      const response = await fetch(`http://127.0.0.1:8000/map-data/?date=2023-01-01`)
+  if (!Array.isArray(data)) {
+    console.error("Expected array, got:", data);
+    return;
+  }
 
+  const L = window.L;
+  for (const item of data) {
+    L.circle([item.latitude_y, item.longitude_x], {
+      color: 'red',
+      fillColor: '#f03',
+      fillOpacity: 0.5,
+      radius: 5000
+    })
+      .bindPopup(`<b>${item.station_name}</b><br>Lat: ${item.latitude_y}, Lon: ${item.longitude_x}`).addTo(map.value);
+  }
+}
 
-      const data = await response.json();
+onMounted(() => {
+  loadLeaflet().then(() => {
+    const L = window.L;
+    map.value = L.map(mapEl.value).setView([43.5448, -80.2482], 13);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map.value);
+    marker.value = L.marker([43.5448, -80.2482]).addTo(map.value);
+    marker.value.bindPopup('Guelph, Ontario').openPopup();
+    getCircles();
+  });
+});
 
-      console.log(data)
-
-      if (!Array.isArray(data)) {
-        console.error("Expected array, got:", data);
-        return;
-      }
-      const L = window.L;
-
-      for (const item of data) {
-        L.circle([item.latitude_y, item.longitude_x], {
-          color: 'red',
-          fillColor: '#f03',
-          fillOpacity: 0.5,
-          radius: 5000
-        }).bindPopup(`<b>${item.station_name}</b><br>Lat: ${item.latitude_y}, Lon: ${item.longitude_x}`).addTo(this.map);
-      }
-    }
-  },
-};
+onBeforeUnmount(() => {
+  clearTimeout(debounceTimer.value);
+  if (map.value) map.value.remove();
+});
 </script>
 
 <style scoped>
