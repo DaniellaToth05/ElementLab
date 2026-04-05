@@ -1,23 +1,14 @@
-# Project Repo Template & GitHub Classroom Instructions
+# Element Lab
 
-**Purpose:** This repository is the starter *template* for student project repositories. In GitHub Classroom we will use this template so each group gets a well-organized repo with instructions, a design doc, a src folder, etc.
+![Element Lab Logo](docs/Vector_Logo.svg)
 
----
+## Installation instructions
 
-## What to edit after your repo is created
-1. Update **Team information** at the top of this file: team name, team members and GitHub usernames.
-2. Put lab work in `labs/`
-3. Document your meetings in `docs/meeting_notes.md`
-4. Fill out `design.md` with your requirements and design as you work on the project.
-5. Put code in `src/`, tests in `tests/`, and update `requirements.txt` if needed.
-
----
-
-## Team information
-- Team name: 
-- Team members:
-
-## Project management setup
-- With your assigned group, set-up a Team Project website on Trello(trello.com) to manage your project.
-- Add a link to your Trello board here.
-- Share your board with the 3750 email (cis3750@socs.uoguelph.ca).
+1. Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension for VSCode
+2. Install the latest version of [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+3. Open this repository folder in VSCode
+4. You will hopefully see a popup in the bottom right suggesting you to open the folder in a container. ![Open in container example](docs/open_in_container.png) If you do not see this popup or it disappears, open the Command Palette with the hotkey Control+Shift+S (Command+Shift+S on Mac) and search for the option "Dev Containers: Reopen in Container" ![Command palette example](docs/reopen_in_container.png)
+5. Docker will now download the container and configure your environment
+6. To run the code, first open the "Run and Debug" menu in VSCode ![Run and Debug menu](docs/run_and_debug_menu.png)
+7. Next, select the "Run Full App" option in the menu, and click the play button ![Run Full App option](docs/run_full_app.png)
+8. After starting, the application will now be available at [http://127.0.0.1:5173](http://127.0.0.1:5173)
