@@ -45,8 +45,8 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue';
-import DateSelect, { type DateValue } from './DateSelect.vue';
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import DateSelect from './DateSelect.vue';
 
 type NominatimResult = {
   display_name: string;
@@ -155,30 +155,37 @@ function onBlur() {
   }, 150);
 }
 
+watch(selectedDate, () => {
+  getCircles();
+});
+
 async function getCircles() {
-  const response = await fetch(`http://127.0.0.1:8000/map-data/?date=${selectedDate}`);
-  const data = (await response.json()) as Array<{
-    latitude_y: number;
-    longitude_x: number;
-    station_name: string;
-  }>;
+  const thisDate = selectedDate.value
 
-  console.log(data)
+  if (thisDate !== undefined && thisDate instanceof Date) {
+    const response = await fetch(`http://127.0.0.1:8000/map-data/?date=${thisDate.toISOString().split('T')[0]}`);
+    const data = (await response.json()) as Array<{
+      latitude_y: number;
+      longitude_x: number;
+      station_name: string;
+    }>;
 
-  if (!Array.isArray(data)) {
-    console.error("Expected array, got:", data);
-    return;
-  }
+    console.log(data)
 
-  const L = window.L;
-  for (const item of data) {
-    L.circle([item.latitude_y, item.longitude_x], {
-      color: 'red',
-      fillColor: '#f03',
-      fillOpacity: 0.5,
-      radius: 5000
-    })
-      .bindPopup(`<b>${item.station_name}</b><br>Lat: ${item.latitude_y}, Lon: ${item.longitude_x}`).addTo(map.value);
+    if (!Array.isArray(data)) {
+      console.error("Expected array, got:", data);
+      return;
+    }
+
+    const L = window.L;
+    for (const item of data) {
+      L.circle([item.latitude_y, item.longitude_x], {
+        color: 'red',
+        fillColor: '#f03',
+        fillOpacity: 0.5,
+        radius: 5000
+      }).bindPopup(`<b>${item.station_name}</b><br>Lat: ${item.latitude_y}, Lon: ${item.longitude_x}`).addTo(map.value);
+    } 
   }
 }
 
