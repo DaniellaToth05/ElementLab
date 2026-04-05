@@ -1,8 +1,11 @@
 <script setup lang="ts">
     import { ref } from 'vue'
     import DateSelect from './DateSelect.vue';
-    import MapSelect from './MapSelect.vue';
+    import MapSelect, { type SelectedLocation } from './MapSelect.vue';
     import Button from './Button.vue';
+
+    const selectedRange = ref<[Date, Date] | null>(null);
+    const selectedLocation = ref<SelectedLocation>;
 import WeatherFilter from './WeatherFilter.vue';
 
     defineProps<{
@@ -15,8 +18,8 @@ import WeatherFilter from './WeatherFilter.vue';
 <template>
     <div class="filter">  
         <h2>Filter and select</h2>
-        <DateSelect class="input" />
-        <MapSelect class="input" input-mode />
+        <DateSelect class="input" v-model="selectedRange" />
+        <MapSelect class="input" input-mode v-model="selectedLocation" />
 
         <div v-if="show_limits">
             <WeatherFilter></WeatherFilter>
