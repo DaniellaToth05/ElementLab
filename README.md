@@ -1,5 +1,3 @@
-# Element Lab
-
 ![Element Lab Logo](docs/Vector_Logo.svg)
 
 ## Installation instructions
