@@ -69,11 +69,13 @@ h2 {
 .row {
     width:95%;
     display:flex;
-    margin-top:10px;
     flex-direction:row;
     border-bottom: 1px solid #E5E9EC;
     margin-left: auto;
     margin-right: auto;
+}
+.row:hover{
+    background-color: rgb(217, 217, 217);
 }
 .border {
     border-style: solid;
