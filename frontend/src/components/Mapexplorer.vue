@@ -44,27 +44,45 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import DateSelect from './DateSelect.vue';
+import DateSelect, { type DateValue } from './DateSelect.vue';
+
+
+
+type NominatimResult = {
+  display_name: string;
+  lat: string;
+  lon: string;
+};
+
+type MapInstance = {
+  flyTo: (latLng: [number, number], zoom: number) => void;
+  remove: () => void;
+};
+
+type MarkerInstance = {
+  setLatLng: (latLng: [number, number]) => void;
+  bindPopup: (content: string) => { openPopup: () => void };
+};
 
 defineOptions({
   name: 'MapExplorer',
 });
 
-const mapEl = ref(null);
-const map = ref(null);
-const marker = ref(null);
-const searchQuery = ref('');
-const suggestions = ref([]);
-const showSuggestions = ref(false);
-const noResults = ref(false);
-const lastQuery = ref('');
-const debounceTimer = ref(null);
-const selectedDate = ref(null);
+const mapEl = ref<HTMLDivElement | null>(null);
+const map = ref<MapInstance | null>(null);
+const marker = ref<MarkerInstance | null>(null);
+const searchQuery = ref<string>('');
+const suggestions = ref<NominatimResult[]>([]);
+const showSuggestions = ref<boolean>(false);
+const noResults = ref<boolean>(false);
+const lastQuery = ref<string>('');
+const debounceTimer = ref<ReturnType<typeof setTimeout> | null>(null);
+const selectedDate = ref<DateValue>(null);
 
 function loadLeaflet() {
-  return new Promise(resolve => {
+  return new Promise<void>(resolve => {
     if (window.L) return resolve();
     const link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -72,14 +90,14 @@ function loadLeaflet() {
     document.head.appendChild(link);
     const script = document.createElement('script');
     script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-    script.onload = resolve;
+    script.onload = () => resolve();
     document.head.appendChild(script);
   });
 }
 
 function onInput() {
   noResults.value = false;
-  clearTimeout(debounceTimer.value);
+  if (debounceTimer.value !== null) clearTimeout(debounceTimer.value);
   if (!searchQuery.value.trim()) {
     suggestions.value = [];
     return;
@@ -91,7 +109,7 @@ async function fetchSuggestions() {
   const res = await fetch(
     `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(searchQuery.value + ', Ontario, Canada')}&countrycodes=ca&limit=5`
   );
-  const data = await res.json();
+  const data = (await res.json()) as NominatimResult[];
   suggestions.value = data.filter(r => r.display_name.includes('Ontario'));
   showSuggestions.value = true;
 }
@@ -104,7 +122,7 @@ async function searchPlace() {
   const res = await fetch(
     `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(q + ', Ontario, Canada')}&countrycodes=ca&limit=1`
   );
-  const data = await res.json();
+  const data = (await res.json()) as NominatimResult[];
   const result = data.find(r => r.display_name.includes('Ontario'));
   if (result) {
     flyTo(result);
@@ -114,15 +132,16 @@ async function searchPlace() {
   }
 }
 
-function selectSuggestion(s) {
-  searchQuery.value = s.display_name.split(',')[0];
+function selectSuggestion(s: NominatimResult) {
+  searchQuery.value = s.display_name.split(',')[0] ?? '';
   suggestions.value = [];
   flyTo(s);
 }
 
-function flyTo(place) {
+function flyTo(place: NominatimResult) {
   const lat = parseFloat(place.lat);
   const lng = parseFloat(place.lon);
+  if (!map.value || !marker.value) return;
   map.value.flyTo([lat, lng], 13);
   marker.value.setLatLng([lat, lng]);
   marker.value.bindPopup(place.display_name.split(',').slice(0, 2).join(',')).openPopup();
@@ -140,7 +159,11 @@ function onBlur() {
 
 async function getCircles() {
   const response = await fetch(`http://127.0.0.1:8000/map-data/?date=2023-01-01`);
-  const data = await response.json();
+  const data = (await response.json()) as Array<{
+    latitude_y: number;
+    longitude_x: number;
+    station_name: string;
+  }>;
 
   console.log(data)
 
@@ -164,16 +187,17 @@ async function getCircles() {
 onMounted(() => {
   loadLeaflet().then(() => {
     const L = window.L;
+    if (!mapEl.value) return;
     map.value = L.map(mapEl.value).setView([43.5448, -80.2482], 13);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map.value);
     marker.value = L.marker([43.5448, -80.2482]).addTo(map.value);
-    marker.value.bindPopup('Guelph, Ontario').openPopup();
+    marker.value?.bindPopup('Guelph, Ontario').openPopup();
     getCircles();
   });
 });
 
 onBeforeUnmount(() => {
-  clearTimeout(debounceTimer.value);
+  if (debounceTimer.value !== null) clearTimeout(debounceTimer.value);
   if (map.value) map.value.remove();
 });
 </script>
