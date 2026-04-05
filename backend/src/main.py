@@ -1,4 +1,3 @@
-from typing import Union, List
 from model_v3 import run_prediction_request
 from datetime import datetime
 
@@ -12,7 +11,7 @@ engine = create_engine(db_url,echo=True)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4173", "http://localhost:5173", "http://127.0.0.1:4173", "http://127.0.0.1:5173"],  # your frontend's origin
+    allow_origins=["*"],  # your frontend's origin
     allow_methods=["GET"],
     allow_headers=["*"],
 )
@@ -68,6 +67,7 @@ def predict_weather(
 
     return agg_prediction
 
+# SAMPLE: http://127.0.0.1:8000/map-data/?date=2024-01-01
 @app.get("/map-data/")
 def get_map_data(
     date: str
