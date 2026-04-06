@@ -107,7 +107,7 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
               :temp_low="Math.round(weatherData.pred_min_temp)"
               :temp_high="Math.round(weatherData.pred_max_temp)"
               overview=""
-              :precipitation="Math.round(weatherData.range_precip_prob).toString()"
+              :precipitation="(Math.round(weatherData.range_precip_prob * 100)).toString()+'%'"
             />
           </div>
 
@@ -279,7 +279,6 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
   border-bottom: 2px solid transparent;
   margin-bottom: -2px;
   cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -318,7 +317,7 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
 
 .day-card {
   background: #ffffff;
-  border: 1px solid #e5e7eb;
+  border: 1px solid #E5E9EC;
   border-radius: 12px;
   padding: 14px 18px;
   display: grid;
@@ -327,7 +326,7 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
   column-gap: 16px;
   row-gap: 8px;
   align-items: center;
-  transition: box-shadow 0.15s;
+  /* transition: box-shadow 0.15s; */
 }
 
 .day-header {
@@ -394,7 +393,7 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
   font-weight: 600;
   /* text-transform: uppercase; */
   letter-spacing: 0.05em;
-  color: #9ca3af;
+  color: #777;
 }
 
 .stat-val {
@@ -417,7 +416,7 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
   font-weight: 600;
   color: #3EA4F9;
   background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #E5E9EC;
   border-radius: 8px;
   cursor: pointer;
 }

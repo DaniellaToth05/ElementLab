@@ -1,4 +1,5 @@
-<template>
+<template></template>
+<!-- <template>
 
     <div class="historicalPage">
     <FilterArea class="filter" :show_limits="true" button_text="View Data"></FilterArea>
@@ -71,4 +72,4 @@ function show() {
   margin-bottom: 18px;
 }
 
-</style>
+</style> -->

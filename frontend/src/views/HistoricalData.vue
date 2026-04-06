@@ -16,7 +16,17 @@
         </div>
       </div>
 
-      <div v-if="loading" class="status_msg">Loading...</div>
+      <div v-if="loading" class="status_div centered">
+        <div class="spinner-wrap">
+          <div class="spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring spinner-ring--2"></div>
+            <div class="spinner-ring spinner-ring--3"></div>
+          </div>
+        </div>
+        <h2 class="status_msg">Loading...</h2>
+      </div>
+
       <div v-else-if="error" class="status_msg error">{{ error }}</div>
 
       <template v-else-if="rows.length">
@@ -54,6 +64,10 @@
       </template>
 
       <div v-else-if="hasSearched" class="status_msg">No data found for the selected range.</div>
+
+      <div v-else class="status_div centered">
+        <h2 class="default_msg">Select a Date Range and Location to View Data</h2>
+      </div>
     </div>
   </div>
 </template>
@@ -167,6 +181,72 @@ function isActive(value: string) {
 </script>
 
 <style scoped>
+
+.spinner-wrap {
+  position: relative;
+  width: 64px;
+  height: 64px;
+}
+
+.spinner {
+  width: 64px;
+  height: 64px;
+  position: relative;
+}
+
+.spinner-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #3EA4F9;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-ring--2 {
+  inset: 8px;
+  border-top-color: #5587F3;
+  animation-duration: 1.4s;
+  animation-direction: reverse;
+}
+
+.spinner-ring--3 {
+  inset: 16px;
+  border-top-color: #7065ED;
+  animation-duration: 1.8s;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.status_div {
+  width: 100%;
+}
+
+.status_div.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  gap: 16px;
+}
+
+/* .status_msg {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #555;
+  text-align: center;
+  font-weight: 500;
+} */
+
+.default_msg {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #262626;
+  text-align: center;
+}
 
 p{
     -webkit-user-select: none; 

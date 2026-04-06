@@ -14,7 +14,7 @@
 
     <div class="stats">
       <div class="line">
-        <span class="k">Precipitation:</span>
+        <span class="k">Chance of Precipitation:</span>
         <span class="v">{{ precipitation }}</span>
       </div>
       <div class="line">
@@ -48,8 +48,8 @@ defineProps({
 }
 
 .widget {
-  --widget-border: #e3e7eb;
-  --widget-text: #1f1f1f;
+  --widget-border: #E5E9EC;
+  --widget-text: #262626;
 
   width: 98%;
   min-height: 60vh;
