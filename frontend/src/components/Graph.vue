@@ -20,70 +20,66 @@ Example usage:
 <script setup lang="ts">
     import VueApexCharts from 'vue3-apexcharts'
     import type { ApexOptions } from 'apexcharts'
-    import { reactive, computed } from 'vue'
-    import { ref } from 'vue'
+    import { computed } from 'vue'
 
     const apexchart = VueApexCharts
 
+    interface Dataset {
+    key: string
+    label: string
+    color: string
+    values: number[]
+    }
+
     const props = defineProps<{
-        graph_title: string;
-        y_axis: string;
-        x_axis_steps: string[];
-        y_axis_values: number[];
+    graph_title: string
+    y_axis: string
+    x_axis_steps: string[]
+    datasets: Dataset[]
     }>()
 
-    const series = ref([{
-        name: props.y_axis,
-        data: props.y_axis_values
-    }])
+    const series = computed(() =>
+    props.datasets.map(d => ({
+        name: d.label,
+        data: d.values,
+    })))
 
-
-    const chartOptions = ref<ApexOptions>({
-        chart: {
-            height: 350,
-            type: 'line',
-            zoom: {
-            enabled: false
-            }
+    const chartOptions = computed<ApexOptions>(() => ({
+    chart: {
+        height: 350,
+        type: 'line',
+        zoom: { enabled: false },
+    },
+    colors: props.datasets.map(d => d.color),
+    dataLabels: { enabled: false },
+    stroke: { curve: 'straight' },
+    title: {
+        text: props.graph_title,
+        align: 'left',
+    },
+    grid: {
+        row: {
+        colors: ['#f3f3f3', 'transparent'],
+        opacity: 0.5,
         },
-        dataLabels: {
-            enabled: false
-        },
-        stroke: {
-            curve: 'straight'
-        },
-        title: {
-            text: props.graph_title,
-            align: 'left'
-        },
-        grid: {
-            row: {
-            colors: ['#f3f3f3', 'transparent'],
-            opacity: 0.5
-            },
-        },
-        xaxis: {
-            categories: props.x_axis_steps,
-        }
-        })
-
+    },
+    xaxis: {
+        categories: props.x_axis_steps,
+    },
+    yaxis: {
+        title: { text: props.y_axis },
+    },
+    }))
 </script>
 
-
 <template>
-
-<div id="chart">
-    <apexchart 
-      type="line" 
-      height="500" 
+  <div id="chart">
+    <apexchart
+      type="line"
+      height="500"
       width="900"
-      :options="chartOptions" 
+      :options="chartOptions"
       :series="series"
-    ></apexchart>
+    />
   </div>
-
 </template>
-
-<style scoped>
-
-</style>

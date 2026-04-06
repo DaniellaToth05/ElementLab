@@ -1,82 +1,169 @@
 <template>
-
-    <div class="historicalPage">
-    <FilterArea class="filter" :show_limits="true" button_text="View Data"></FilterArea>
+  <div class="historicalPage">
+    <FilterArea
+      class="filter"
+      :show_limits="false"
+      button_text="View Data"
+      @search="fetchHistoricalData"
+    />
 
     <div class="main_container">
-        <div class="header">
-            <h1 class="title">Historical Data</h1>
-            <div class="toggle_wrap">
-                <button :class="['toggle_btn', view === 'chart' && 'active']" @click="view = 'chart'">Chart</button>
-                <button :class="['toggle_btn', view === 'table' && 'active']" @click="view = 'table'">Table</button>
+      <div class="header">
+        <h1 class="title">Historical Data</h1>
+        <div class="toggle_wrap">
+          <button :class="['toggle_btn', view === 'chart' && 'active']" @click="view = 'chart'">Chart</button>
+          <button :class="['toggle_btn', view === 'table' && 'active']" @click="view = 'table'">Table</button>
+        </div>
+      </div>
+
+      <div v-if="loading" class="status_msg">Loading...</div>
+      <div v-else-if="error" class="status_msg error">{{ error }}</div>
+
+      <template v-else-if="rows.length">
+        <div v-if="view === 'table'">
+          <DataTable :show-rows="true" :data="rows" />
+        </div>
+
+        <div v-else-if="view === 'chart'">
+          <div class="button_container">
+            <div @click="toggleLine('precipitation')" :class="['chart_var', 'purple', { 'active_line_purple': isActive('precipitation') }]">
+              <div class="dot" style="background-color: #7065ED"></div>
+              <p :class="{ 'active_text': isActive('precipitation') }">Precipitation</p>
             </div>
-        </div>
-      
-        <div v-if="view == 'table'">
-            <DataTable :show-rows="true" />
-        </div>
-        <div v-else-if="view == 'chart'">
-            <div class="button_container">
-                <div @click="toggleLine('precipitation')" :class="['chart_var', 'purple', {'active_line_purple': isActive('precipitation')}]">
-                    <div class="dot" style="background-color: #7065ED"></div>
-                    <p :class= "{'active_text': isActive('precipitation')}">Precipitation</p>
-                </div>
-                <div @click="toggleLine('high_temp')" :class="['chart_var', 'blue', {'active_line_blue': isActive('high_temp')}]">
-                    <div class="dot" style="background-color: #3EA4F9"></div>
-                    <p :class= "{'active_text': isActive('high_temp')}">High Temp</p>
-                </div>
-                <div @click="toggleLine('low_temp')" :class="['chart_var', 'green', {'active_line_green': isActive('low_temp')}]">
-                    <div class="dot" style="background-color: #12DDC9"></div>
-                    <p :class= "{'active_text': isActive('low_temp')}">Low Temp</p>
-                </div>
-                <div @click="toggleLine('avg_temp')" :class="['chart_var', 'orange', {'active_line_orange': isActive('avg_temp')}]">
-                    <div class="dot" style="background-color: #FFB224"></div>
-                    <p :class= "{'active_text': isActive('avg_temp')}">Average Temp</p>
-                </div>
+            <div @click="toggleLine('high_temp')" :class="['chart_var', 'blue', { 'active_line_blue': isActive('high_temp') }]">
+              <div class="dot" style="background-color: #3EA4F9"></div>
+              <p :class="{ 'active_text': isActive('high_temp') }">High Temp</p>
             </div>
-            <Graph graph_title = "Average Daily High Temp per Month" y_axis = "High Temp (°C)" :x_axis_steps = "x_steps" :y_axis_values = "y_steps"></Graph>
+            <div @click="toggleLine('low_temp')" :class="['chart_var', 'green', { 'active_line_green': isActive('low_temp') }]">
+              <div class="dot" style="background-color: #12DDC9"></div>
+              <p :class="{ 'active_text': isActive('low_temp') }">Low Temp</p>
+            </div>
+            <div @click="toggleLine('avg_temp')" :class="['chart_var', 'orange', { 'active_line_orange': isActive('avg_temp') }]">
+              <div class="dot" style="background-color: #FFB224"></div>
+              <p :class="{ 'active_text': isActive('avg_temp') }">Average Temp</p>
+            </div>
+          </div>
+
+          <Graph
+            graph_title="Historical Weather Data"
+            y_axis="Value"
+            :x_axis_steps="xSteps"
+            :datasets="activeDatasets"
+          />
         </div>
-      
+      </template>
+
+      <div v-else-if="hasSearched" class="status_msg">No data found for the selected range.</div>
     </div>
-    
-    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import DataTable from '@/components/DataTable.vue';
-import DateSelect from '@/components/DateSelect.vue';
-import FilterArea from '@/components/FilterArea.vue';
-import MapSelect from '@/components/MapSelect.vue'
-import Graph from '@/components/Graph.vue';
-import { ref } from 'vue'
+import DataTable from '@/components/DataTable.vue'
+import FilterArea from '@/components/FilterArea.vue'
+import Graph from '@/components/Graph.vue'
+import { ref, computed } from 'vue'
 
-const searched = ref(false)
-
-const view = ref('chart')
-
-function show() {
-  searched.value = true;
+interface WeatherRow {
+  station_name: string
+  date_time: string
+  min_temp_c: number
+  max_temp_c: number
+  total_precip_mm: number
 }
 
-const lines = ref<string[]>([]);
-
-function toggleLine(value: string): void {
-    const index = lines.value.indexOf(value);
-
-    if (index === -1) {
-        lines.value.push(value);
-    } else {
-        lines.value.splice(index, 1);
-    }
+interface Dataset {
+  key: string
+  label: string
+  color: string
+  values: number[]
 }
 
-function isActive(value: string): boolean {
-    return lines.value.includes(value);
+const view = ref<'chart' | 'table'>('chart')
+const rows = ref<WeatherRow[]>([])
+const lines = ref<string[]>(['high_temp'])
+const loading = ref(false)
+const error = ref<string | null>(null)
+const hasSearched = ref(false)
+
+async function fetchHistoricalData(params: {
+  lat: number
+  lon: number
+  start: string
+  end: string
+  limit?: number
+}) {
+  loading.value = true
+  error.value = null
+  hasSearched.value = true
+  rows.value = []
+
+  try {
+    const url = new URL('http://localhost:8000/historical')
+    url.searchParams.set('startDate', params.start)
+    url.searchParams.set('endDate', params.end)
+    url.searchParams.set('tLat', String(params.lat))
+    url.searchParams.set('tLon', String(params.lon))
+    url.searchParams.set('limit', String(params.limit ?? 500))
+
+    const res = await fetch(url.toString())
+    if (!res.ok) throw new Error(`Server error: ${res.status}`)
+
+    rows.value = await res.json()
+  } catch (e: any) {
+    error.value = e.message ?? 'Failed to fetch data.'
+  } finally {
+    loading.value = false
+  }
 }
 
-const x_steps: string[] = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-const y_steps: number[] = [0, 0, 4, 9, 17, 22, 25, 24, 22, 14, 8, 1]
+const xSteps = computed(() =>
+  rows.value.map(r => {
+    const date = new Date(r.date_time)
+    return `${date.getMonth() + 1}/${date.getDate()}`
+  })
+)
+
+const allDatasets = computed<Dataset[]>(() => [
+  {
+    key: 'precipitation',
+    label: 'Precipitation (mm)',
+    color: '#7065ED',
+    values: rows.value.map(r => r.total_precip_mm),
+  },
+  {
+    key: 'high_temp',
+    label: 'High Temp (°C)',
+    color: '#3EA4F9',
+    values: rows.value.map(r => r.max_temp_c),
+  },
+  {
+    key: 'low_temp',
+    label: 'Low Temp (°C)',
+    color: '#12DDC9',
+    values: rows.value.map(r => r.min_temp_c),
+  },
+  {
+    key: 'avg_temp',
+    label: 'Avg Temp (°C)',
+    color: '#FFB224',
+    values: rows.value.map(r => (r.min_temp_c + r.max_temp_c) / 2),
+  },
+])
+
+const activeDatasets = computed(() =>
+  allDatasets.value.filter(d => lines.value.includes(d.key))
+)
+
+function toggleLine(value: string) {
+  const index = lines.value.indexOf(value)
+  if (index === -1) lines.value.push(value)
+  else lines.value.splice(index, 1)
+}
+
+function isActive(value: string) {
+  return lines.value.includes(value)
+}
 </script>
 
 <style scoped>
@@ -125,7 +212,7 @@ p{
     justify-content: center;
     align-items: center;
     padding:5px 7px;
-    border-radius: 100px;
+    border-radius: 10px;
     /* border: 1px solid rgb(31, 31, 31); */
 }
 
