@@ -4,6 +4,7 @@
     import HomeIcon from '../assets/Home.svg'
     import VisualizationIcon from "../assets/Visualization_Tool.svg"
     import InfoIcon from "../assets/Info.svg"
+    import MapIcon from "../assets/Map.svg"
     import MLIcon from "../assets/ML_Predictions.svg"
     import HistoricalIcon from "../assets/Historical_Data.svg"
     
@@ -41,11 +42,11 @@
                 @click="select('Historical Data')"
                 route='/historical' />
             <NavButton 
-                :icon_path = "InfoIcon"
-                text="About"
-                :selected= "selectedTab === 'About'"
-                @click="select('About')"
-                route='/about' />
+                :icon_path = "MapIcon"
+                text="Weather Map"
+                :selected= "selectedTab === 'Map'"
+                @click="select('Map')"
+                route='/map' />
         </div>
 
     </div>
