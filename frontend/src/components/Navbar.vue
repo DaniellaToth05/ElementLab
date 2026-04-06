@@ -30,7 +30,7 @@
                 route='/'/>
             <NavButton 
                 :icon_path = "MLIcon" 
-                text="ML Predictions" 
+                text="Predictions" 
                 :selected="selectedTab === 'ML Predictions'"
                 @click="select('ML Predictions')"
                 route='/ml' />
