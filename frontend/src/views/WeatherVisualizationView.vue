@@ -1,4 +1,5 @@
-<script setup lang="ts">
+<template></template>
+<!-- <script setup lang="ts">
 import Button from '../components/Button.vue'
 import MapSelect, { type SelectedLocation } from '../components/MapSelect.vue'
 import DateSelect from '../components/DateSelect.vue'
@@ -89,4 +90,4 @@ const y_steps: number[] = [0, 0, 4, 9, 17, 22, 25, 24, 22, 14, 8, 1]
     justify-self: start;
   }
 }
-</style>
+</style> -->
