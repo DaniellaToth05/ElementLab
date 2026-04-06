@@ -31,8 +31,8 @@
             <NavButton 
                 :icon_path = "MLIcon" 
                 text="Predictions" 
-                :selected="selectedTab === 'ML Predictions'"
-                @click="select('ML Predictions')"
+                :selected="selectedTab === 'Predictions'"
+                @click="select('Predictions')"
                 route='/ml' />
             <img class="logo" src="../assets/Vector_Logo.svg">
             <NavButton 

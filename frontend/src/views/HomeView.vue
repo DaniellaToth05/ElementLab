@@ -11,7 +11,7 @@ import Navbar from '../components/Navbar.vue'
       <img src="../assets/Sunny_Cloud.svg" alt="Main Page Icon">
       <div class="right_col">
         <img class="logo" src="../assets/Vector_Logo.svg" alt="Element Lab Logo">
-        <h2 class="text">Welcome to Element Lab, an all in one weather data app, with features to explore historical data, along with ML predictions.</h2>
+        <h2 class="text">Welcome to Element Lab, an all in one weather data app, with features to explore historical data, along with Machine-Learning based predictions.</h2>
       </div>
     </div>
   </main>

@@ -63,7 +63,7 @@ async function handleSearch(payload: { lat: number; lon: number; start: string; 
     <FilterArea class="filter" :show_limits="false" button_text="Predict Weather" @search="handleSearch"/>
 
     <div class="main_content">
-      <h1 class="title">ML Predictions</h1>
+      <h1 class="title">Predictions</h1>
 
       <section class="content">
 
