@@ -282,7 +282,13 @@ onBeforeUnmount(() => {
   height: 12px;
   border-radius: 999px;
   border: 1px solid #d8dde4;
-  background: linear-gradient(90deg, hsl(220, 85%, 38%), hsl(0, 85%, 38%));
+  background: linear-gradient(
+    90deg,
+    hsl(220, 85%, 38%) 0%,
+    hsl(147, 85%, 38%) 33%,
+    hsl(73, 85%, 42%) 66%,
+    hsl(0, 85%, 38%) 100%
+  );
 }
 
 .legend-labels {
