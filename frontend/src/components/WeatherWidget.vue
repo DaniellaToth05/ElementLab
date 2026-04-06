@@ -7,7 +7,7 @@
       </div>
 
       <div class="main">
-        <h3 class="temp">{{ temp_low }}° - {{ temp_high}}°</h3>
+        <h3 class="temp">{{ temp_low }}°   -   {{ temp_high}}°</h3>
         <div class="overview">{{ overview }}</div>
       </div>
     </div>
@@ -19,17 +19,17 @@
       </div>
       <div class="line">
         <span class="k">High:</span>
-        <span class="v">{{ high }}°</span>
+        <span class="v">{{ temp_high }}°</span>
       </div>
       <div class="line">
         <span class="k">Low:</span>
-        <span class="v">{{ low }}°</span>
+        <span class="v">{{ temp_low }}°</span>
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 // import IconLightRain from '../assets/LightRain.vue'
 
 defineProps({
@@ -37,8 +37,8 @@ defineProps({
   temp_high: { type: Number, default: 14 },
   overview: { type: String, default: 'Light Rain' },
   precipitation: { type: String, default: '5mm - 12mm' },
-  high: { type: Number, default: 17 },
-  low: { type: Number, default: 3 },
+  // high: { type: Number, default: 17 },
+  // low: { type: Number, default: 3 },
 })
 </script>
 
